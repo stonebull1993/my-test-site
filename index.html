@@ -184,6 +184,21 @@
   .note{font-size:.95rem;color:#F6E9E5}
   @media (max-width:900px){.contact{grid-template-columns:1fr}.contact .photo{height:18rem}.row{grid-template-columns:1fr}}
 
+  /* soft decorative circles and gradients (purely visual) */
+  .services,.life,.faq,.process,.hero .panel,.contact .panel{position:relative;overflow:hidden;isolation:isolate}
+  .services::before,.services::after,.life::before,.faq::before,.faq::after,.process::after,.hero .panel::before,.hero .panel::after,.contact .panel::before{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+  .services::before{width:44rem;height:44rem;top:-14rem;right:-16rem;background:radial-gradient(circle,rgba(74,106,101,.2),rgba(74,106,101,0) 68%)}
+  .services::after{width:34rem;height:34rem;bottom:8%;left:-14rem;background:radial-gradient(circle,rgba(190,122,108,.22),rgba(190,122,108,0) 68%)}
+  .life::before{width:30rem;height:30rem;top:-6rem;right:8%;background:radial-gradient(circle,rgba(190,122,108,.2),rgba(190,122,108,0) 70%)}
+  .faq::before{width:38rem;height:38rem;bottom:-14rem;right:-10rem;background:radial-gradient(circle,rgba(74,106,101,.19),rgba(74,106,101,0) 68%)}
+  .faq::after{width:9rem;height:9rem;top:3.5rem;right:12%;border:1.5px solid rgba(190,122,108,.35)}
+  .process::after{width:40rem;height:40rem;top:-18rem;right:-12rem;background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 65%)}
+  .hero .panel::before{width:30rem;height:30rem;bottom:-12rem;left:-10rem;border:1.5px solid rgba(255,255,255,.26)}
+  .hero .panel::after{width:22rem;height:22rem;top:-6rem;right:-6rem;background:radial-gradient(circle,rgba(190,122,108,.38),rgba(190,122,108,0) 70%)}
+  .contact .panel::before{width:26rem;height:26rem;top:-10rem;right:-9rem;border:1.5px solid rgba(255,255,255,.22);box-shadow:0 0 0 3.5rem rgba(255,255,255,.04)}
+  .facts{background:linear-gradient(180deg,#FFFFFF 0%,#FBF9F5 100%)}
+  .svc .media img,.mosaic img,.faq .cols img{box-shadow:0 22px 44px -28px rgba(47,70,66,.45)}
+
   footer{padding:2rem 0;font-size:.95rem;color:var(--muted)}
   footer .bar{flex-wrap:wrap}
   footer .credit{font-size:.85rem}
