@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><g transform="translate(0 0) scale(1.0)">
+  <defs>
+    <radialGradient id="glow-i" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#FFF6E9"/><stop offset=".45" stop-color="#F2C9A0"/><stop offset="1" stop-color="#BE7A6C"/></radialGradient>
+    <radialGradient id="halo-i" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C9A0" stop-opacity=".55"/><stop offset="1" stop-color="#F2C9A0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="25" cy="36" r="17" fill="url(#halo-i)"/>
+  <rect x="49" y="15" width="7" height="34" rx="3.5" fill="#4A6A65"/>
+  <path d="M52.5 22 C52.5 7 40 3.5 31 7 C27 8.6 25 10 25 11.5" fill="none" stroke="#4A6A65" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M52.5 31 C45.5 31 41.2 26 41 17 C40.9 13 43.5 11.8 45 13.4" fill="none" stroke="#4A6A65" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="25" cy="13.6" r="2.4" fill="#4A6A65"/>
+  <path d="M14 26.5 Q25 14.5 36 26.5 Z" fill="#4A6A65"/>
+  <rect x="12.5" y="25.5" width="25" height="3.4" rx="1.7" fill="#4A6A65"/>
+  <path d="M16 29 H34 L31.6 47.5 Q25 50 18.4 47.5 Z" fill="url(#glow-i)"/>
+  <path d="M16 29 H34 L31.6 47.5 Q25 50 18.4 47.5 Z M25 29.5 V48.6" fill="none" stroke="#4A6A65" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19.5 48.2 H30.5 L28.6 52.4 H21.4 Z" fill="#4A6A65"/>
+  <circle cx="25" cy="55.4" r="1.9" fill="#4A6A65"/>
+</g></svg>

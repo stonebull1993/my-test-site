@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://stonebull1993.github.io/my-test-site/">
 <meta name="theme-color" content="#4A6A65">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Porchlight | Be the community families find first">
 <meta property="og:description" content="Websites, local SEO, AI search optimization and social media for assisted living communities.">
@@ -191,6 +192,37 @@
   @media (max-width:1000px){.stat-row{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:560px){.stat-row{grid-template-columns:1fr 1fr}}
 
+  /* vacancy calculator */
+  .calc{padding:6rem 0;background:var(--cream);overflow:hidden}
+  .calc .glow.a{width:40rem;height:40rem;top:-16rem;left:-14rem;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 66%)}
+  .calc .glow.b{width:36rem;height:36rem;bottom:-16rem;right:-10rem;background:radial-gradient(circle,rgba(220,207,185,.6),rgba(220,207,185,0) 68%)}
+  .calc .cols{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:start;margin-top:2.4rem}
+  .calc .intro-text{position:relative;z-index:1;max-width:44rem}
+  .calc .intro-text p{margin-top:.8rem}
+  .inputs{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.8rem;display:grid;gap:1.5rem}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:700;color:var(--sage-ink)}
+  .field .hint{display:block;font-weight:400;font-size:.95rem;color:var(--muted);margin-top:.15rem}
+  .field .row2{display:grid;grid-template-columns:1fr 8.5rem;gap:1rem;align-items:center;margin-top:.6rem}
+  .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.55rem .7rem;font:inherit;font-size:1.05rem;color:var(--text);background:var(--white)}
+  .field input[type=number]:focus{outline:none;border-color:var(--sage)}
+  .money{position:relative} .money span{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:var(--muted)} .money input{padding-left:1.4rem !important}
+  input[type=range]{width:100%;accent-color:var(--clay);height:1.6rem}
+  .calc-out{position:sticky;top:7rem;background:var(--sage);color:var(--white);border-radius:20px;padding:2rem;overflow:hidden;isolation:isolate}
+  .calc-out::before{content:"";position:absolute;width:24rem;height:24rem;top:-12rem;right:-10rem;border-radius:50%;background:radial-gradient(circle,rgba(111,145,139,.9),rgba(111,145,139,0) 68%);z-index:-1}
+  .calc-out::after{content:"";position:absolute;width:20rem;height:20rem;bottom:-12rem;left:-8rem;border-radius:50%;background:radial-gradient(circle,rgba(58,84,80,.8),rgba(58,84,80,0) 68%);z-index:-1}
+  .calc-out .k{font-weight:700;color:#DCE7E4}
+  .calc-out .big{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,5vw,3.6rem);line-height:1.05;margin-top:.3rem}
+  .calc-out .per{color:#E8EEEC;margin-top:.2rem}
+  .calc-out dl{margin-top:1.6rem;display:grid;grid-template-columns:1fr auto;gap:.65rem 1rem;border-top:1px solid rgba(255,255,255,.22);padding-top:1.2rem}
+  .calc-out dt{color:#E8EEEC} .calc-out dd{font-weight:700;text-align:right}
+  .calc-out .save{margin-top:1.4rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:1rem 1.1rem}
+  .calc-out .save strong{font-family:var(--serif);font-size:1.5rem;display:block}
+  .calc-out .btn{margin-top:1.4rem;background:var(--white);color:var(--clay)}
+  .calc-out .btn:hover{background:var(--cream)}
+  .calc-out .warn{margin-top:1rem;background:rgba(152,87,74,.5);border-radius:10px;padding:.7rem .9rem;font-size:.98rem}
+  .calc .fine{position:relative;z-index:1;margin-top:1.2rem;font-size:.92rem;color:var(--muted);max-width:52rem}
+  @media (max-width:900px){.calc .cols{grid-template-columns:1fr}.calc-out{position:static}}
+
   /* guides grid */
   .guides{padding:5.5rem 0;background:var(--cream);overflow:hidden}
   .guides .glow.a{width:40rem;height:40rem;bottom:-18rem;right:-12rem;background:radial-gradient(circle,rgba(220,207,185,.6),rgba(220,207,185,0) 68%)}
@@ -204,7 +236,19 @@
   .g-label{font-size:.9rem;font-weight:700;color:var(--sage)}
   .g-tile h3{font-size:1.45rem;color:var(--clay);margin-top:.4rem}
   .g-go{margin-top:auto;font-weight:700;color:var(--sage-ink);display:inline-flex;align-items:center;gap:.35rem}
-  a.g-tile:hover{border-color:var(--sand);box-shadow:0 16px 30px -22px rgba(150,130,100,.9)}
+  /* the green highlight follows the pointer (or keyboard focus) and leaves the tile you moved away from */
+  .g-tile{transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+  .g-tile h3,.g-tile .g-label,.g-tile .g-go{transition:color .25s ease}
+  a.g-tile:hover,a.g-tile:focus-visible{background:var(--sage);border-color:var(--sage);transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(58,84,80,.9)}
+  a.g-tile:hover h3,a.g-tile:hover .g-go,a.g-tile:focus-visible h3,a.g-tile:focus-visible .g-go{color:var(--white)}
+  a.g-tile:hover .g-label,a.g-tile:focus-visible .g-label{color:#DCE7E4}
+  .g-grid:has(a.g-tile:hover) .g-tile.feature:not(:hover),.g-grid:has(a.g-tile:focus-visible) .g-tile.feature:not(:focus-visible){background:linear-gradient(160deg,var(--white),#FBF6F1);border-color:var(--line);box-shadow:none}
+  .g-grid:has(a.g-tile:hover) .g-tile.feature:not(:hover) h3,.g-grid:has(a.g-tile:focus-visible) .g-tile.feature:not(:focus-visible) h3{color:var(--clay)}
+  .g-grid:has(a.g-tile:hover) .g-tile.feature:not(:hover) .g-label,.g-grid:has(a.g-tile:focus-visible) .g-tile.feature:not(:focus-visible) .g-label{color:var(--sage)}
+  .g-grid:has(a.g-tile:hover) .g-tile.feature:not(:hover) .g-go,.g-grid:has(a.g-tile:focus-visible) .g-tile.feature:not(:focus-visible) .g-go{color:var(--sage-ink)}
+  .g-grid:has(a.g-tile:hover) .g-tile.feature:not(:hover)::before{opacity:0}
+  .g-tile.feature::before{transition:opacity .25s ease}
+  @media (prefers-reduced-motion:reduce){.g-tile,.g-tile h3,.g-tile .g-label,.g-tile .g-go{transition:none}a.g-tile:hover,a.g-tile:focus-visible{transform:none}}
   @media (max-width:820px){.g-grid{grid-template-columns:1fr 1fr;grid-auto-rows:13rem}}
   @media (max-width:520px){.g-grid{grid-template-columns:1fr}}
 
@@ -281,11 +325,28 @@
   <div class="wrap">
     <div class="util"><a href="#contact">Contact us</a><a href="#faq">Questions</a></div>
     <div class="bar">
-      <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 16 17 5l13 11v14H4z" fill="#4A6A65"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg>Porchlight</a>
+      <a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1.0)">
+  <defs>
+    <radialGradient id="glow-hdr" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#FFF6E9"/><stop offset=".45" stop-color="#F2C9A0"/><stop offset="1" stop-color="#BE7A6C"/></radialGradient>
+    <radialGradient id="halo-hdr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C9A0" stop-opacity=".55"/><stop offset="1" stop-color="#F2C9A0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="25" cy="36" r="17" fill="url(#halo-hdr)"/>
+  <rect x="49" y="15" width="7" height="34" rx="3.5" fill="#4A6A65"/>
+  <path d="M52.5 22 C52.5 7 40 3.5 31 7 C27 8.6 25 10 25 11.5" fill="none" stroke="#4A6A65" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M52.5 31 C45.5 31 41.2 26 41 17 C40.9 13 43.5 11.8 45 13.4" fill="none" stroke="#4A6A65" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="25" cy="13.6" r="2.4" fill="#4A6A65"/>
+  <path d="M14 26.5 Q25 14.5 36 26.5 Z" fill="#4A6A65"/>
+  <rect x="12.5" y="25.5" width="25" height="3.4" rx="1.7" fill="#4A6A65"/>
+  <path d="M16 29 H34 L31.6 47.5 Q25 50 18.4 47.5 Z" fill="url(#glow-hdr)"/>
+  <path d="M16 29 H34 L31.6 47.5 Q25 50 18.4 47.5 Z M25 29.5 V48.6" fill="none" stroke="#4A6A65" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19.5 48.2 H30.5 L28.6 52.4 H21.4 Z" fill="#4A6A65"/>
+  <circle cx="25" cy="55.4" r="1.9" fill="#4A6A65"/>
+</g></svg>Porchlight</a>
       <nav aria-label="Main"><ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#search">Search and AI</a></li>
         <li><a href="#stories">Social media</a></li>
+        <li><a href="#calculator">Calculator</a></li>
         <li><a href="#guides">Guides</a></li>
       </ul></nav>
       <a class="btn" href="#contact">Book a call</a>
@@ -443,6 +504,36 @@
     </div>
   </section>
 
+
+  <section class="calc" id="calculator">
+    <span class="glow a" aria-hidden="true"></span><span class="glow b" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="intro-text">
+        <span class="label">Vacancy calculator</span>
+        <h2>What empty rooms are costing you</h2>
+        <p>Every day a room sits empty is rent you don't get back. Enter your numbers to see how much revenue your community leaves on the table each year.</p>
+      </div>
+      <div class="cols">
+        <div class="inputs"><div class="field"><label for="rent">Average monthly rent per room</label><span class="hint" id="rent-hint">Base rent plus typical care fees.</span><div class="row2"><input type="range" id="rent-r" min="1000" max="15000" step="50" value="6200" aria-label="Average monthly rent per room" aria-describedby="rent-hint"><div class="money"><span aria-hidden="true">$</span><input type="number" id="rent" value="6200" min="1000" max="15000" step="50" inputmode="numeric"></div></div></div><div class="field"><label for="beds">Number of beds</label><span class="hint" id="beds-hint">Licensed beds or units in your community.</span><div class="row2"><input type="range" id="beds-r" min="1" max="300" step="1" value="40" aria-label="Number of beds" aria-describedby="beds-hint"><input type="number" id="beds" value="40" min="1" max="300" step="1" inputmode="numeric"></div></div><div class="field"><label for="vac">Vacancies per year</label><span class="hint" id="vac-hint">How many rooms open up in a year (move-outs).</span><div class="row2"><input type="range" id="vac-r" min="0" max="200" step="1" value="18" aria-label="Vacancies per year" aria-describedby="vac-hint"><input type="number" id="vac" value="18" min="0" max="200" step="1" inputmode="numeric"></div></div><div class="field"><label for="days">Days each room sits empty</label><span class="hint" id="days-hint">Average days from move-out to the next move-in.</span><div class="row2"><input type="range" id="days-r" min="0" max="365" step="1" value="45" aria-label="Days each room sits empty" aria-describedby="days-hint"><input type="number" id="days" value="45" min="0" max="365" step="1" inputmode="numeric"></div></div></div>
+        <div class="calc-out" aria-live="polite">
+          <span class="k">Revenue left on the table</span>
+          <div class="big" id="out-year">$0</div>
+          <div class="per">per year, <span id="out-month">$0</span> a month</div>
+          <dl>
+            <dt>Empty room-days a year</dt><dd id="out-days">0</dd>
+            <dt>Occupancy at these numbers</dt><dd id="out-occ">0%</dd>
+            <dt>Lost per bed, per year</dt><dd id="out-bed">$0</dd>
+            <dt>Over five years</dt><dd id="out-5">$0</dd>
+          </dl>
+          <div class="save"><span>Fill each room 15 days faster and you'd keep</span><strong id="out-save">$0 a year</strong></div>
+          <p class="warn" id="out-warn" hidden>Those numbers add up to more empty days than your beds have in a year. Check the vacancies or days empty.</p>
+          <a class="btn" id="calc-cta" href="#contact">Get a plan to fill rooms faster</a>
+        </div>
+      </div>
+      <p class="fine">Estimate only. Daily rent is your monthly rent × 12 ÷ 365. It doesn't include community fees, referral fees or marketing costs, so your real cost of vacancy is usually higher.</p>
+    </div>
+  </section>
+
   <section class="guides" id="guides">
     <span class="glow a" aria-hidden="true"></span>
     <div class="wrap" style="position:relative;z-index:1">
@@ -513,7 +604,23 @@
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 16 17 5l13 11v14H4z" fill="#4A6A65"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg>Porchlight</a>
+        <a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0 0) scale(1.0)">
+  <defs>
+    <radialGradient id="glow-hdr" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#FFF6E9"/><stop offset=".45" stop-color="#F2C9A0"/><stop offset="1" stop-color="#BE7A6C"/></radialGradient>
+    <radialGradient id="halo-hdr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2C9A0" stop-opacity=".55"/><stop offset="1" stop-color="#F2C9A0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="25" cy="36" r="17" fill="url(#halo-hdr)"/>
+  <rect x="49" y="15" width="7" height="34" rx="3.5" fill="#4A6A65"/>
+  <path d="M52.5 22 C52.5 7 40 3.5 31 7 C27 8.6 25 10 25 11.5" fill="none" stroke="#4A6A65" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M52.5 31 C45.5 31 41.2 26 41 17 C40.9 13 43.5 11.8 45 13.4" fill="none" stroke="#4A6A65" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="25" cy="13.6" r="2.4" fill="#4A6A65"/>
+  <path d="M14 26.5 Q25 14.5 36 26.5 Z" fill="#4A6A65"/>
+  <rect x="12.5" y="25.5" width="25" height="3.4" rx="1.7" fill="#4A6A65"/>
+  <path d="M16 29 H34 L31.6 47.5 Q25 50 18.4 47.5 Z" fill="url(#glow-hdr)"/>
+  <path d="M16 29 H34 L31.6 47.5 Q25 50 18.4 47.5 Z M25 29.5 V48.6" fill="none" stroke="#4A6A65" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19.5 48.2 H30.5 L28.6 52.4 H21.4 Z" fill="#4A6A65"/>
+  <circle cx="25" cy="55.4" r="1.9" fill="#4A6A65"/>
+</g></svg>Porchlight</a>
         <p style="margin-top:.6rem;color:var(--muted)">Marketing for assisted living communities.</p>
         <div class="social">
           <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a>
@@ -522,7 +629,7 @@
         </div>
       </div>
       <div><h3>Services</h3><ul><li><a href="#websites">Websites</a></li><li><a href="#search">Local SEO</a></li><li><a href="#search">AI search</a></li><li><a href="#stories">Social media</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="#check">Visibility check</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#check">Visibility check</a></li><li><a href="#calculator">Vacancy calculator</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="#contact">Book a call</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li></ul></div>
       <div><h3>Who we serve</h3><ul><li>Assisted living</li><li>Memory care</li><li>Independent living</li><li>Small residential homes</li></ul></div>
     </div>
@@ -568,6 +675,39 @@
     }
     setup(document.getElementById('hero-video'), document.getElementById('hero-toggle'));
     setup(document.getElementById('intro-video'), document.getElementById('intro-toggle'));
+  })();
+
+  // Vacancy calculator: sliders and number boxes stay in sync; results update as you type.
+  (function () {
+    var ids = ['rent', 'beds', 'vac', 'days'], usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }),
+        num = new Intl.NumberFormat('en-US');
+    function val(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
+    function $(id) { return document.getElementById(id); }
+    var last = 0;
+    function calc() {
+      var rent = val('rent'), beds = val('beds'), vac = val('vac'), days = val('days');
+      var daily = rent * 12 / 365, emptyDays = vac * days, capacity = beds * 365;
+      var lost = emptyDays * daily; last = lost;
+      $('out-year').textContent = usd.format(lost);
+      $('out-month').textContent = usd.format(lost / 12);
+      $('out-days').textContent = num.format(Math.round(emptyDays));
+      $('out-occ').textContent = capacity ? Math.max(0, (1 - emptyDays / capacity) * 100).toFixed(1) + '%' : 'n/a';
+      $('out-bed').textContent = beds ? usd.format(lost / beds) : '$0';
+      $('out-5').textContent = usd.format(lost * 5);
+      $('out-save').textContent = usd.format(vac * Math.min(days, 15) * daily) + ' a year';
+      $('out-warn').hidden = !(capacity && emptyDays > capacity);
+    }
+    ids.forEach(function (id) {
+      var box = $(id), slider = $(id + '-r');
+      slider.addEventListener('input', function () { box.value = slider.value; calc(); });
+      box.addEventListener('input', function () { slider.value = box.value; calc(); });
+    });
+    $('calc-cta').addEventListener('click', function () {
+      var msg = document.querySelector('#contact-form textarea');
+      if (msg && !msg.value) msg.value = 'Our vacancy calculator estimate: ' + usd.format(last) + ' a year in empty-room revenue (' +
+        val('beds') + ' beds, ' + val('vac') + ' vacancies a year, ' + val('days') + ' days empty, ' + usd.format(val('rent')) + ' average rent). We would like help filling rooms faster.';
+    });
+    calc();
   })();
 
   // Accordion: one open at a time; swaps the example card beside it.
