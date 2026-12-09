@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" type="image/webp" imagesrcset="video/dancing-poster-720.webp 1280w, video/dancing-poster.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Porchlight", "url": "https://stonebull1993.github.io/my-test-site/", "logo": "https://stonebull1993.github.io/my-test-site/favicon.svg", "image": "https://stonebull1993.github.io/my-test-site/video/dancing-poster.jpg", "description": "Websites, local SEO, AI search optimization and social media marketing for assisted living communities.", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Websites for assisted living communities"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Local SEO"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI search optimization"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Social media marketing"}}]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you only work with assisted living?", "acceptedAnswer": {"@type": "Answer", "text": "We focus on senior living: assisted living, memory care and independent living. That focus means we already know the questions families ask and the rules your marketing has to follow."}}, {"@type": "Question", "name": "Will this replace our referral partners?", "acceptedAnswer": {"@type": "Answer", "text": "Not overnight, and you don't have to drop them. The goal is for more of your move-ins to come straight to you, so you rely less on paid referrals over time."}}, {"@type": "Question", "name": "How do you handle resident privacy on social media?", "acceptedAnswer": {"@type": "Answer", "text": "We only post photos of residents who have signed your community's consent form, and we never share health information. We'll work within your existing policies."}}, {"@type": "Question", "name": "We're a small home with no website. Is that too small?", "acceptedAnswer": {"@type": "Answer", "text": "No. Many small residential homes have no site at all, and they're often the ones that gain the most from a simple, clear one."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you only work with assisted living?", "acceptedAnswer": {"@type": "Answer", "text": "We focus on senior living: assisted living, memory care and independent living. That focus means we already know the questions families ask and the rules your marketing has to follow."}}, {"@type": "Question", "name": "Will this replace our referral partners?", "acceptedAnswer": {"@type": "Answer", "text": "You don't have to drop them overnight. We help your own team generate and convert more inquiries, so referral companies become a backup instead of your main source of move-ins."}}, {"@type": "Question", "name": "How do you handle resident privacy on social media?", "acceptedAnswer": {"@type": "Answer", "text": "We only post photos of residents who have signed your community's consent form, and we never share health information. We'll work within your existing policies."}}, {"@type": "Question", "name": "We're a small home with no website. Is that too small?", "acceptedAnswer": {"@type": "Answer", "text": "No. Many small residential homes have no site at all, and they're often the ones that gain the most from a simple, clear one."}}]}</script>
 <link rel="preload" href="fonts/Carlito-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Caladea-Bold.woff" as="font" type="font/woff" crossorigin>
 <style>
@@ -181,6 +181,46 @@
   .spot li::before{content:"";position:absolute;left:0;top:.5em;width:.7rem;height:.7rem;border-radius:3px;background:var(--clay-light)}
   .spot p{margin-top:1rem}
   @media (max-width:860px){.spot .cols{grid-template-columns:1fr;gap:2.5rem}}
+
+  /* your team / our experts */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.4rem 0 1.8rem}
+  .duo > div{background:var(--cream);border-radius:16px;padding:1.1rem 1.2rem}
+  .duo h3{font-size:1.2rem}
+  .duo ul{list-style:none;margin-top:.5rem;display:grid;gap:.35rem}
+  .duo li{padding-left:1.3rem;position:relative;font-size:1rem}
+  .duo li::before{content:"";position:absolute;left:0;top:.5em;width:.6rem;height:.6rem;border-radius:3px;background:var(--clay-light)}
+  @media (max-width:560px){.duo{grid-template-columns:1fr}}
+
+  /* what we help you fix */
+  .solve{padding:5.5rem 0}
+  .solve h2{max-width:22ch}
+  .solve-grid{margin-top:2.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .solve-item{border-top:3px solid var(--clay-light);background:var(--white);padding:1.2rem .2rem .4rem;text-decoration:none}
+  .solve-item h3{font-size:1.25rem}
+  .solve-item p{margin-top:.45rem;font-size:1rem;color:var(--muted)}
+  .solve-item.cta{background:var(--sage);border-top-color:var(--sage);border-radius:0 0 16px 16px;padding:1.2rem 1.2rem 1.2rem;display:flex;flex-direction:column}
+  .solve-item.cta h3,.solve-item.cta .g-go{color:var(--white)} .solve-item.cta p{color:#E1E9E7}
+  .solve-item.cta .g-go{margin-top:auto;padding-top:.8rem}
+  .solve-item.cta:hover{background:var(--sage-deep)}
+  @media (max-width:1000px){.solve-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.solve-grid{grid-template-columns:1fr}}
+
+  /* free sales and marketing assessment */
+  .assess{padding:6rem 0}
+  .assess-head{max-width:46rem}
+  .assess-head p{margin-top:.9rem}
+  .assess-grid{margin-top:2.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .assess-card{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--white),#FBF6F1);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+  .assess-card h3{font-size:1.4rem;color:var(--clay);margin-top:.35rem}
+  .assess-card p{margin-top:.6rem;font-size:1.02rem}
+  .assess-go{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--sage-ink);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+  .assess-go:hover{color:var(--clay)}
+  .assess-card.full{grid-column:span 2;background:var(--sage);border-color:var(--sage);color:#E8EEEC}
+  .assess-card.full h3{color:var(--white)} .assess-card.full .g-label{color:#DCE7E4}
+  .assess-card.full .btn{margin-top:auto;align-self:flex-start;background:var(--white);color:var(--clay)}
+  .assess-card.full p{margin-bottom:1.2rem}
+  @media (max-width:1000px){.assess-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.assess-grid{grid-template-columns:1fr}.assess-card.full{grid-column:auto}}
 
   /* stats row */
   .stats{padding:1rem 0 6rem}
@@ -376,7 +416,7 @@
       <h1>Be the community families find first</h1>
       <p>Websites, search, AI visibility and social media that bring families to you, not to a referral service.</p>
       <div class="actions">
-        <a class="btn" href="#contact">Get a free visibility check</a>
+        <a class="btn" href="#assessment">Get a free sales and marketing assessment</a>
         <a class="btn outline" href="#services">See what we do</a>
       </div>
     </div>
@@ -406,11 +446,26 @@
         <div class="badge br"><strong>~1 month</strong>of rent paid to a referral site per move-in</div>
       </div>
       <div>
-        <span class="label">One partner, four channels</span>
-        <h2>Your website, search, AI answers and social, working together</h2>
-        <p>Each channel feeds the others. Your site gives search engines and AI tools clear answers, your listings bring families to the site, and your social posts show them what daily life looks like.</p>
-        <a class="btn" href="#check">See how it works</a>
+        <span class="label">Your team, our experts</span>
+        <h2>Build your own move-in engine</h2>
+        <p>Referral companies charge about a month's rent for every family they send you, and they send the same family to the community down the street. We help you bring that work in-house instead. Your team owns the family relationships. Our experts handle the strategy, tools and heavy lifting, for as long as you need us.</p>
+        <div class="duo">
+          <div><h3>Your team</h3><ul><li>Answers every inquiry fast</li><li>Gives tours and builds trust</li><li>Keeps every relationship in-house</li></ul></div>
+          <div><h3>Our experts</h3><ul><li>Website, search, AI answers and social</li><li>Lead follow-up systems and training</li><li>Clear monthly reporting</li></ul></div>
+        </div>
+        <a class="btn" href="#assessment">Get your free assessment</a>
         <p class="src">Sources: CallRail citing Ahrefs; A Place for Mom.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="solve" id="solve">
+    <div class="wrap">
+      <span class="label">What we help you fix</span>
+      <h2>Where move-ins slip away, and how we get them back</h2>
+      <div class="solve-grid">
+        <article class="solve-item"><h3>Rely less on referral companies</h3><p>Build the in-house marketing and sales that bring families straight to you, so you stop paying a month's rent for each move-in.</p></article><article class="solve-item"><h3>Market around move-ins, not clicks</h3><p>A plan built on what actually fills rooms in your area, with every dollar tied to inquiries, tours and move-ins.</p></article><article class="solve-item"><h3>Answer new leads first</h3><p>Families often call several communities at once. Fast replies, after-hours coverage and simple scripts help you reach them before anyone else.</p></article><article class="solve-item"><h3>Get marketing and sales on the same page</h3><p>Shared goals, one lead list and a clear handoff, so promising inquiries don't fall between teams.</p></article><article class="solve-item"><h3>Revive leads stuck in your pipeline</h3><p>Thoughtful follow-up for families who toured or called but haven't decided, timed to where they are in the decision.</p></article><article class="solve-item"><h3>Turn old leads into new tours</h3><p>Your past inquiries are a list of families who already know you. We help you reconnect and bring the right ones back.</p></article><article class="solve-item"><h3>Know what's working</h3><p>Clear tracking from first search to move-in, so you can see your cost per move-in and spend where it pays off.</p></article>
+        <a class="solve-item cta" href="#assessment"><h3>Not sure which one is costing you most?</h3><p>Our free assessment shows you, in plain numbers.</p><span class="g-go">Get your free assessment <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -422,7 +477,7 @@
       <h2>Everything families see before they call</h2>
       <p style="margin-top:.8rem">Use one service or all of them. We build, run and report on each one.</p>
       <div class="tile-row">
-        <a class="tile" href="#websites"><h3>Websites</h3><p>Sites built around the questions families ask.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#search"><h3>Local SEO</h3><p>Rank on Google and maps in your area.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#search"><h3>AI search</h3><p>Show up accurately in ChatGPT, Gemini and AI overviews.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#stories"><h3>Social media</h3><p>Warm, steady posts that show real life.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#websites"><h3>Tour booking</h3><p>Inquiry forms and scheduling that reach your team fast.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#check"><h3>Monthly reporting</h3><p>Inquiries, tours and rankings in one short report.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="tile" href="#websites"><h3>Websites</h3><p>Sites built around the questions families ask.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#search"><h3>Local SEO</h3><p>Rank on Google and maps in your area.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#search"><h3>AI search</h3><p>Show up accurately in ChatGPT, Gemini and AI overviews.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#stories"><h3>Social media</h3><p>Warm, steady posts that show real life.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#websites"><h3>Tour booking</h3><p>Inquiry forms and scheduling that reach your team fast.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#assessment"><h3>Monthly reporting</h3><p>Inquiries, tours and rankings in one short report.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -483,23 +538,16 @@
     </div>
   </section>
 
-  <section class="spot" id="check">
-    <div class="wrap cols">
-      <div class="art">
-        <picture><source type="image/webp" srcset="images/holding-hands-close-800.webp 800w, images/holding-hands-close-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="images/holding-hands-close-800.jpg" srcset="images/holding-hands-close-800.jpg 800w, images/holding-hands-close-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="800" height="533" alt="Close-up of an older woman's hand resting on another person's hand" style="object-position:50% 40%" loading="lazy" decoding="async"></picture>
-        <div class="chip"><span class="pin" style="width:2.2rem;height:2.2rem;border-radius:8px" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 34 34"><path d="M4 16 17 5l13 11v14H4z" fill="#fff"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg></span>Free for any community</div>
+  <section class="assess" id="assessment">
+    <div class="wrap">
+      <div class="assess-head">
+        <span class="label">Free sales and marketing assessment</span>
+        <h2>Find out exactly where you're losing families</h2>
+        <p>Before we build anything, we look at every step a family takes, from their first search to their first tour, and send you a short, plain-English report with what to fix first. It's free, and there's no contract.</p>
       </div>
-      <div>
-        <span class="label">Start here</span>
-        <h2>Your free visibility check</h2>
-        <p>Before we build anything, we look at how families find you today and send you a short, plain-English report.</p>
-        <ul>
-          <li>How you show up in Google search, maps and AI answers</li>
-          <li>What your website, listings and reviews say to families</li>
-          <li>How many of your leads likely come through referral sites</li>
-          <li>The first three things we'd fix, and why</li>
-        </ul>
-        <a class="btn" href="#contact">Request my check</a>
+      <div class="assess-grid">
+        <article class="assess-card"><span class="g-label">Website</span><h3>Is your website winning tours?</h3><p>Most families visit your site before they ever call. We check whether it answers their questions quickly, works well on a phone and makes booking a tour the obvious next step, then point out the fixes most likely to turn visits into tours.</p><a class="assess-go" href="#contact" data-focus="Website review">Request this review <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="assess-card"><span class="g-label">Local search</span><h3>Do families nearby find you?</h3><p>Families search close to home and usually pick from the first few results. We see where you rank for the searches that matter in your area, check that your details match everywhere you're listed, and show what's holding you back.</p><a class="assess-go" href="#contact" data-focus="Local search review">Request this review <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="assess-card"><span class="g-label">Google listing</span><h3>What does your Google listing say?</h3><p>For many families, your Google Business Profile is the first thing they see. We review your photos, hours, categories, reviews and replies, and show how to turn your listing into more calls, directions and tours.</p><a class="assess-go" href="#contact" data-focus="Google Business Profile review">Request this review <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="assess-card"><span class="g-label">Sales follow-up</span><h3>What happens after a family reaches out?</h3><p>We test how quickly inquiries get a reply, how calls and web forms are handled and how leads are tracked, so your own team can turn more inquiries into tours.</p><a class="assess-go" href="#contact" data-focus="Sales and lead follow-up review">Request this review <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+        <article class="assess-card full"><span class="g-label">Everything together</span><h3>Your full sales and marketing picture</h3><p>We put it all side by side: website, search, listings, social, referral sources and your sales process. You'll see where they work against each other, what each move-in costs you today, and a 90-day plan to bring more of them in-house.</p><a class="btn" href="#contact" data-focus="Full sales and marketing assessment">Get my free assessment</a></article>
       </div>
     </div>
   </section>
@@ -549,7 +597,7 @@
       <span class="label">For operators</span>
       <h2>Guides to help you fill rooms directly</h2>
       <div class="g-grid">
-        <a class="g-tile" href="#contact"><span class="g-label">Guide</span><h3>How AI search is changing senior living marketing</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile feature" href="#check"><span class="g-label">Not sure where to start?</span><h3>Get a free visibility check for your community</h3><span class="g-go">See what's included <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Checklist</span><h3>Local SEO checklist for small homes</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Checklist</span><h3>What families ask before they book a tour</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Guide</span><h3>Cutting referral fees without losing move-ins</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Playbook</span><h3>Answering every lead within 30 minutes</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="g-tile" href="#contact"><span class="g-label">Guide</span><h3>How AI search is changing senior living marketing</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile feature" href="#assessment"><span class="g-label">Not sure where to start?</span><h3>Get a free sales and marketing assessment</h3><span class="g-go">See what's included <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Checklist</span><h3>Local SEO checklist for small homes</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Checklist</span><h3>What families ask before they book a tour</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Guide</span><h3>Cutting referral fees without losing move-ins</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="g-tile" href="#contact"><span class="g-label">Playbook</span><h3>Answering every lead within 30 minutes</h3><span class="g-go">Request this guide <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -561,7 +609,7 @@
         <span class="label">Questions</span>
         <h2>What operators ask us</h2>
         <div style="margin-top:1.6rem">
-          <details><summary>Do you only work with assisted living?</summary><p>We focus on senior living: assisted living, memory care and independent living. That focus means we already know the questions families ask and the rules your marketing has to follow.</p></details><details><summary>Will this replace our referral partners?</summary><p>Not overnight, and you don't have to drop them. The goal is for more of your move-ins to come straight to you, so you rely less on paid referrals over time.</p></details><details><summary>How do you handle resident privacy on social media?</summary><p>We only post photos of residents who have signed your community's consent form, and we never share health information. We'll work within your existing policies.</p></details><details><summary>We're a small home with no website. Is that too small?</summary><p>No. Many small residential homes have no site at all, and they're often the ones that gain the most from a simple, clear one.</p></details>
+          <details><summary>Do you only work with assisted living?</summary><p>We focus on senior living: assisted living, memory care and independent living. That focus means we already know the questions families ask and the rules your marketing has to follow.</p></details><details><summary>Will this replace our referral partners?</summary><p>You don't have to drop them overnight. We help your own team generate and convert more inquiries, so referral companies become a backup instead of your main source of move-ins.</p></details><details><summary>How do you handle resident privacy on social media?</summary><p>We only post photos of residents who have signed your community's consent form, and we never share health information. We'll work within your existing policies.</p></details><details><summary>We're a small home with no website. Is that too small?</summary><p>No. Many small residential homes have no site at all, and they're often the ones that gain the most from a simple, clear one.</p></details>
         </div>
       </div>
     </div>
@@ -573,8 +621,8 @@
         <span class="glow a" aria-hidden="true"></span>
         <div class="art"><picture><source type="image/webp" srcset="images/family-walk-800.webp 800w, images/family-walk-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw"><img src="images/family-walk-800.jpg" srcset="images/family-walk-800.jpg 800w, images/family-walk-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 40vw" width="800" height="1067" alt="" style="object-position:50% 55%" loading="lazy" decoding="async"></picture></div>
         <div class="body">
-          <h2>See how families find you today</h2>
-          <p>Tell us about your community and we'll send your free visibility check.</p>
+          <h2>Get your free sales and marketing assessment</h2>
+          <p>Tell us about your community and we'll send your free sales and marketing assessment.</p>
           <form id="contact-form">
             <div class="row">
               <label>Your name<input name="name" autocomplete="name" required></label>
@@ -584,8 +632,9 @@
               <label>Community name<input name="community" required></label>
               <label>Number of communities<select name="size"><option>1</option><option>2 to 5</option><option>6 or more</option></select></label>
             </div>
-            <label>What would you like help with?<textarea name="message"></textarea></label>
-            <div><button class="btn" type="submit">Request my visibility check</button></div>
+            <label>What should we look at first?<select name="focus" id="focus"><option>Full sales and marketing assessment</option><option>Website review</option><option>Local search review</option><option>Google Business Profile review</option><option>Sales and lead follow-up review</option></select></label>
+            <label>Anything else we should know?<textarea name="message"></textarea></label>
+            <div><button class="btn" type="submit">Request my free assessment</button></div>
             <p class="note">This opens an email to our team with your details filled in. See our <a href="privacy.html">privacy policy</a>.</p>
           </form>
         </div>
@@ -604,8 +653,8 @@
   <section class="band">
     <span class="glow a" aria-hidden="true"></span>
     <h2>Be the community families find first</h2>
-    <p>Start with a free visibility check. No contract, no cost.</p>
-    <a class="btn" href="#contact">Get my free check</a>
+    <p>Start with a free sales and marketing assessment. No contract, no cost.</p>
+    <a class="btn" href="#assessment">Get my free assessment</a>
   </section>
 </main>
 
@@ -638,7 +687,7 @@
         </div>
       </div>
       <div><h3>Services</h3><ul><li><a href="#websites">Websites</a></li><li><a href="#search">Local SEO</a></li><li><a href="#search">AI search</a></li><li><a href="#stories">Social media</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="#check">Visibility check</a></li><li><a href="#calculator">Vacancy calculator</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#assessment">Free assessment</a></li><li><a href="#solve">What we fix</a></li><li><a href="#calculator">Vacancy calculator</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="#contact">Book a call</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li></ul></div>
       <div><h3>Who we serve</h3><ul><li>Assisted living</li><li>Memory care</li><li>Independent living</li><li>Small residential homes</li></ul></div>
     </div>
@@ -656,7 +705,7 @@
   }
   document.getElementById('contact-form').addEventListener('submit', function (e) {
     e.preventDefault(); var f = new FormData(this);
-    mail('Visibility check request', 'Name: ' + f.get('name') + '\nEmail: ' + f.get('email') + '\nCommunity: ' + f.get('community') + '\nCommunities: ' + f.get('size') + '\n\n' + (f.get('message') || ''));
+    mail('Free sales and marketing assessment request', 'Focus: ' + f.get('focus') + '\nName: ' + f.get('name') + '\nEmail: ' + f.get('email') + '\nCommunity: ' + f.get('community') + '\nCommunities: ' + f.get('size') + '\n\n' + (f.get('message') || ''));
   });
   document.getElementById('news-form').addEventListener('submit', function (e) {
     e.preventDefault(); mail('Newsletter signup', 'Please add ' + document.getElementById('news-email').value + ' to the monthly newsletter.');
@@ -685,6 +734,11 @@
     setup(document.getElementById('hero-video'), document.getElementById('hero-toggle'));
     setup(document.getElementById('intro-video'), document.getElementById('intro-toggle'));
   })();
+
+  // Assessment cards pre-select what to look at first in the contact form.
+  document.querySelectorAll('[data-focus]').forEach(function (a) {
+    a.addEventListener('click', function () { var s = document.getElementById('focus'); if (s) s.value = a.dataset.focus; });
+  });
 
   // Vacancy calculator: sliders and number boxes stay in sync; results update as you type.
   (function () {
