@@ -429,7 +429,135 @@
   .social a:hover{background:var(--sand)}
   .legal{margin-top:2.5rem;padding-top:1.3rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted)}
   @media (max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
+
+  /* ---- story arc ---- */
+  .reveal{opacity:1}
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+  .problem{padding:6rem 0 3rem}
+  .prob-grid{margin-top:2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .prob{background:var(--cream);border-radius:20px;padding:1.8rem}
+  .prob .ic{width:3rem;height:3rem;border-radius:12px;background:var(--white);color:var(--clay);display:grid;place-items:center}
+  .prob h3{font-size:1.5rem;margin-top:1rem} .prob p{margin-top:.5rem}
+  .prob-result{margin-top:1rem;background:var(--clay);color:var(--white);border-radius:20px;padding:1.6rem 1.8rem;display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    background-image:radial-gradient(closest-side,rgba(182,112,97,.9),transparent);background-size:min(30rem,60%) 100%;background-position:right center;background-repeat:no-repeat}
+  .prob-result h3{color:var(--white);font-size:1.5rem} .prob-result p{color:#F6E9E5;margin-top:.3rem}
+  .prob-result .btn{background:var(--white);color:var(--clay)}
+  @media (max-width:760px){.prob-grid{grid-template-columns:1fr}}
+
+  .inquiries{padding:2rem 0 5rem;text-align:center}
+  .bub-stage{position:relative;max-width:56rem;margin:0 auto;min-height:22rem;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#FFFFFF,#FBF9F5);overflow:hidden;padding-top:1.8rem}
+  .bub-stage h2{font-size:clamp(1.5rem,2.6vw,2rem);color:var(--sage-ink)}
+  .bub{position:absolute;display:flex;gap:.6rem;align-items:flex-start;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:.6rem .8rem;max-width:15.5rem;box-shadow:0 14px 30px -20px rgba(150,130,100,.8);animation:float 6s ease-in-out infinite}
+  .bub .av{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--cream-deep);color:var(--sage-ink);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+  .bub b{font-size:.92rem;color:var(--sage-ink)} .bub time{font-size:.8rem;color:var(--muted);margin-left:.4rem}
+  .bub p{font-size:.92rem;line-height:1.35;margin-top:.1rem}
+  .b1{left:3%;top:30%;animation-delay:0s} .b2{left:36%;top:22%;animation-delay:-1.2s} .b3{right:3%;top:28%;animation-delay:-2.4s}
+  .b4{left:9%;top:62%;animation-delay:-3.1s;opacity:.85} .b5{left:40%;top:60%;animation-delay:-4s} .b6{right:2%;top:67%;animation-delay:-.6s;opacity:.85}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .js .bub-stage .bub{opacity:0;scale:.92;transition:opacity .5s ease,scale .5s ease}
+  .js .bub-stage.in .bub{opacity:1;scale:1}
+  .js .bub-stage.in .b2{transition-delay:.15s} .js .bub-stage.in .b3{transition-delay:.3s} .js .bub-stage.in .b4{transition-delay:.45s} .js .bub-stage.in .b5{transition-delay:.6s} .js .bub-stage.in .b6{transition-delay:.75s}
+  .connector{height:4rem;display:flex;justify-content:center}
+  .connector .line{width:2px;height:100%;background:linear-gradient(var(--line),var(--clay-light));transform-origin:top;transform:scaleY(1)}
+  .js .connector .line{transform:scaleY(0);transition:transform .8s ease .4s} .js .connector.in .line{transform:scaleY(1)}
+  .conn-text{margin:.6rem auto 0;color:var(--muted);font-size:1.02rem}
+  .conn-chip{display:inline-flex;align-items:center;gap:.5rem;margin-top:.8rem;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:.55rem .9rem;box-shadow:0 14px 30px -18px rgba(150,130,100,.9);font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--sage-ink);position:relative}
+  .conn-chip::after{content:"";position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--sage-light);box-shadow:0 0 0 0 rgba(111,145,139,.6);animation:beat 2s infinite}
+  @keyframes beat{0%{box-shadow:0 0 0 0 rgba(111,145,139,.6)}70%{box-shadow:0 0 0 10px rgba(111,145,139,0)}100%{box-shadow:0 0 0 0 rgba(111,145,139,0)}}
+  @media (max-width:760px){.bub-stage h2{margin-bottom:.6rem}.bub-stage{min-height:auto;padding:1.4rem 1rem 1rem;display:grid;gap:.6rem;justify-items:center}.bub{position:static;max-width:100%;width:100%}}
+
+  .journey{padding:5rem 0 6rem;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent) right top/min(42rem,75%) min(42rem,40%) no-repeat,var(--cream)}
+  .j-head{text-align:center} .j-head h2{margin-inline:auto} .j-head p{margin:.8rem auto 0}
+  .j-row{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center;margin-top:3.5rem;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:2.2rem}
+  .j-row.flip .j-text{order:2}
+  .step{display:inline-block;font-weight:700;font-size:.92rem;color:var(--clay);background:#FBF0EC;border-radius:999px;padding:.2rem .75rem}
+  .j-text h3{font-size:clamp(1.6rem,2.8vw,2.1rem);margin-top:.7rem}
+  .j-list{list-style:none;margin-top:1.3rem;display:grid;gap:.2rem}
+  .j-list li{display:grid;gap:.1rem;padding:.75rem 0;border-top:1px solid var(--line)}
+  .j-list b{color:var(--sage-ink);font-size:1.08rem} .j-list span{color:var(--muted);font-size:1rem}
+  .j-art{position:relative}
+  .mock{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 30px 60px -34px rgba(150,130,100,.85)}
+  .j-art .card{min-height:0}
+  .typed{border-right:2px solid transparent}
+  .map-art{display:grid;place-items:center;min-height:30rem}
+  .phone{width:15rem;aspect-ratio:9/18;border-radius:2.2rem;background:#22302d;padding:.55rem;box-shadow:0 30px 60px -30px rgba(47,70,66,.7)}
+  .phone-vid{width:100%;height:100%;object-fit:cover;border-radius:1.7rem;display:block;background:#33403D}
+  .map-card{position:absolute;right:0;bottom:2.2rem;width:16rem;padding:1rem}
+  .mini-map{position:relative;height:5.5rem;border-radius:12px;margin-bottom:.7rem;background:
+      linear-gradient(90deg,transparent 46%,#fff 46% 50%,transparent 50%),linear-gradient(0deg,transparent 34%,#fff 34% 38%,transparent 38%),linear-gradient(30deg,transparent 62%,#fff 62% 65%,transparent 65%),var(--cream-deep)}
+  .mini-map .dot{position:absolute;left:58%;top:42%;width:14px;height:14px;margin:-7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--clay);animation:drop 2.8s ease-in-out infinite}
+  .mini-map .ping{position:absolute;left:58%;top:46%;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(152,87,74,.25);animation:ping 2.2s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.6);opacity:0}}
+  @keyframes drop{0%,100%{translate:0 0}50%{translate:0 -4px}}
+  .map-card strong{font-family:var(--serif);color:var(--sage-ink);display:block}
+  .map-card .rate{display:block;font-size:.9rem;color:var(--muted)} .map-card .rate b{color:var(--sage-ink)}
+  .map-card .open{display:block;font-size:.9rem;color:var(--sage);font-weight:700;margin-top:.15rem}
+  .float-chip{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;font-size:.88rem;font-weight:700;color:var(--sage-ink);box-shadow:0 14px 28px -18px rgba(150,130,100,.9);animation:float 5s ease-in-out infinite}
+  .float-chip::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--clay-light);margin-right:.45rem;vertical-align:middle}
+  .float-chip.c1{left:0;top:3.5rem} .float-chip.c2{left:1.5rem;bottom:5rem;animation-delay:-2s}
+  .dash-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:1rem}
+  .dash-top span{font-size:.92rem;color:var(--muted);display:block} .dash-top b.count{font-family:var(--serif);font-size:2.6rem;color:var(--sage-ink);line-height:1}
+  .bars{display:flex;gap:.35rem;align-items:flex-end;height:3.4rem}
+  .bars i{display:block;width:1.1rem;height:var(--h);border-radius:4px 4px 0 0;background:var(--clay-light)}
+  .js .dash .bars i{height:8%;transition:height .9s cubic-bezier(.2,.8,.2,1)} .js .j-row.in .dash .bars i{height:var(--h)}
+  .js .j-row.in .bars i:nth-child(2){transition-delay:.1s} .js .j-row.in .bars i:nth-child(3){transition-delay:.2s} .js .j-row.in .bars i:nth-child(4){transition-delay:.3s} .js .j-row.in .bars i:nth-child(5){transition-delay:.4s}
+  .leads{list-style:none;margin-top:.6rem}
+  .leads li{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .leads .av{width:2rem;height:2rem;border-radius:50%;background:var(--cream-deep);display:grid;place-items:center;font-weight:700;color:var(--sage-ink)}
+  .leads b{display:block;font-size:.98rem;color:var(--sage-ink)} .leads span{font-size:.86rem;color:var(--muted)}
+  .tour{font-style:normal;font-size:.8rem;font-weight:700;color:var(--sage-deep);background:#E3EDEA;border-radius:999px;padding:.25rem .6rem;white-space:nowrap}
+  .js .dash .tour{opacity:0;transform:scale(.6);transition:opacity .4s ease,transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .js .j-row.in .dash .tour{opacity:1;transform:none}
+  .js .j-row.in .leads li:nth-child(1) .tour{transition-delay:.6s} .js .j-row.in .leads li:nth-child(2) .tour{transition-delay:1s} .js .j-row.in .leads li:nth-child(3) .tour{transition-delay:1.4s}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-top:1rem;text-align:center;font-size:.78rem}
+  .cal span{color:var(--muted)}
+  .cal i{font-style:normal;padding:.35rem 0;border-radius:8px;background:var(--cream);color:var(--text)}
+  .cal i.on{background:var(--sage);color:var(--white);animation:glowday 3s ease-in-out infinite}
+  .cal i.on:nth-of-type(3n){animation-delay:-1s} .cal i.on:nth-of-type(2n){animation-delay:-2s}
+  @keyframes glowday{0%,100%{box-shadow:0 0 0 0 rgba(74,106,101,0)}50%{box-shadow:0 0 0 4px rgba(74,106,101,.18)}}
+  @media (prefers-reduced-motion:reduce){.bub,.float-chip,.mini-map .dot,.mini-map .ping,.cal i.on,.conn-chip::after{animation:none}}
+  @media (max-width:900px){.j-row{grid-template-columns:1fr;padding:1.5rem;gap:2rem}.j-row.flip .j-text{order:0}.map-art{min-height:26rem}.map-card{right:.5rem}}
+  @media (max-width:480px){.phone{width:12rem}.map-card{width:13.5rem;bottom:1rem}.float-chip.c2{display:none}}
+
+  .system{padding:6rem 0;color:#E8EEEC;background:radial-gradient(closest-side,rgba(74,106,101,.9),transparent) right center/min(46rem,70%) 100% no-repeat,radial-gradient(closest-side,rgba(38,57,54,.9),transparent) left bottom/min(34rem,60%) 80% no-repeat,var(--sage-ink)}
+  .sys-cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+  .system .label{color:#C9DAD5}
+  .system h2{color:var(--white)} .system p{margin-top:1rem;color:#D5E0DD}
+  .sys-actions{margin-top:1.8rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+  .btn.light{background:var(--white);color:var(--sage-ink)} .btn.light:hover{background:var(--cream)}
+  .sys-link{color:var(--white);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}
+  .orbit{position:relative;width:min(100%,32rem);aspect-ratio:1;margin-inline:auto}
+  .ring{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.28);animation:spin 40s linear infinite}
+  .runner{position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--clay-light);box-shadow:0 0 12px 2px rgba(190,122,108,.6)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;background:var(--white);border-radius:16px;padding:.7rem 1rem;font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--sage-ink);box-shadow:0 0 0 10px rgba(255,255,255,.06),0 0 0 22px rgba(255,255,255,.03)}
+  .node{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#3E5753;border:1px solid rgba(255,255,255,.18);color:var(--white);border-radius:999px;padding:.35rem .75rem;font-size:.86rem;font-weight:700}
+  @media (prefers-reduced-motion:reduce){.ring{animation:none}}
+  @media (max-width:900px){.sys-cols{grid-template-columns:1fr}}
+  @media (max-width:520px){.orbit{aspect-ratio:auto;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}.ring{display:none}.core,.node{position:static;transform:none}.core{width:100%;justify-content:center;margin-bottom:.4rem}}
+
+  .compare{padding:6rem 0}
+  .cmp-lede{margin-top:.7rem}
+  .cmp{margin-top:2rem;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .cmp-row{display:grid;grid-template-columns:1.1fr 1fr 1fr}
+  .cmp-row > span{padding:1rem 1.2rem;border-top:1px solid var(--line)}
+  .cmp-row.head > span{border-top:0;font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--sage-ink);background:var(--cream)}
+  .cmp-row > span:first-child{font-weight:700;color:var(--sage-ink)}
+  .cmp-row .us{background:#EEF4F2;color:var(--sage-ink);font-weight:700}
+  .cmp-row.head .us{background:var(--sage);color:var(--white)}
+  .cmp-note{margin-top:.9rem;font-size:.88rem;color:var(--muted)}
+  @media (max-width:700px){.cmp-row{grid-template-columns:1fr 1fr}.cmp-row > span:first-child{grid-column:1/-1;background:var(--cream);padding-bottom:.4rem}.cmp-row.head > span:first-child{display:none}}
+
+  .to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--clay);color:var(--white);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -10px rgba(126,69,57,.7);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s,background .2s}
+  .to-top.show{opacity:1;pointer-events:auto;transform:none}
+  .to-top:hover{background:var(--clay-deep)}
+  @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -469,18 +597,128 @@
     </div>
   </section>
 
-  <section class="intro center" id="intro">
-    
-    <div class="wrap" style="position:relative;z-index:1">
-      <span class="label">Built for senior living</span>
-      <h2>Families start with a search, not a phone call</h2>
-      <p style="margin-top:1rem">Families and individuals looking for care will search Google, ask an AI assistant and scroll your Facebook page before they ever call. We make sure they find you, and like what they see.</p>
-      <div class="frame">
-        <video class="frame-vid" id="intro-video" muted loop playsinline preload="none" poster="video/celebration-poster.webp" width="1280" height="720" aria-label="Friends in sunglasses toasting at a birthday celebration">
-          <source src="video/celebration-720.mp4" type="video/mp4">
-        </video>
-        <button class="vid-toggle" id="intro-toggle" aria-label="Pause video" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
-        <div class="tag"><strong>Real moments, real trust</strong>Families choose communities that feel warm before they ever visit.</div>
+
+  <section class="problem" id="problem">
+    <div class="wrap">
+      <span class="label">The problem</span>
+      <h2>Two places move-ins slip away</h2>
+      <div class="prob-grid">
+        <article class="prob"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M17 17l7 7M9 12h6"/></svg></span><h3>Families can't find you</h3><p>If you don't show up in search, on the map or in AI answers, families choose from the communities they can see, often through a referral site that charges you for the introduction.</p></article>
+        <article class="prob"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h4l2 5-2.5 1.5a11 11 0 0 0 7.5 7.5L18.5 16l5 2v4a2 2 0 0 1-2 2C12.5 24 4 15.5 4 6.5a2 2 0 0 1 2-2z"/><path d="M19 4l5 5M24 4l-5 5"/></svg></span><h3>Inquiries don't turn into tours</h3><p>A call at 7 p.m. goes to voicemail. A web form waits until Monday. By the time someone calls back, the family has already toured somewhere else.</p></article>
+      </div>
+      <div class="prob-result">
+        <div><h3>The result: empty rooms</h3><p>At the national median rent of about $6,200 a month, every empty room costs you more than $200 a day.</p></div>
+        <a class="btn" href="#calculator">See what it costs you <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="inquiries" id="inquiries">
+    <div class="wrap">
+      <div class="bub-stage reveal" aria-label="Examples of questions families send at all hours">
+        <h2>Families reach out at all hours</h2>
+        <div class="bub b1"><span class="av" aria-hidden="true">L</span><div><b>Linda</b><time>11:48 PM</time><p>Do you have a room available for my mom?</p></div></div><div class="bub b2"><span class="av" aria-hidden="true">M</span><div><b>Mark</b><time>7:05 AM</time><p>Do you take long-term care insurance?</p></div></div><div class="bub b3"><span class="av" aria-hidden="true">P</span><div><b>Patricia</b><time>12:40 PM</time><p>Can we tour this Saturday?</p></div></div><div class="bub b4"><span class="av" aria-hidden="true">S</span><div><b>Susan</b><time>6:30 AM</time><p>Dad fell again. We need to move fast.</p></div></div><div class="bub b5"><span class="av" aria-hidden="true">R</span><div><b>Robert</b><time>3:15 PM</time><p>Do you have memory care?</p></div></div><div class="bub b6"><span class="av" aria-hidden="true">J</span><div><b>James</b><time>9:20 PM</time><p>What does assisted living cost here?</p></div></div>
+      </div>
+      <div class="connector reveal" aria-hidden="true"><span class="line"></span></div>
+      <p class="conn-text">Every one of them should reach a real person, fast.</p>
+      <div class="conn-chip"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.185 30.654999999999998H24.264999999999997L29.095 47.525L33.504999999999995 33.14Q32.629999999999995 32.3 30.705 32.05499999999999L30.88 30.654999999999998H38.614999999999995L38.44 32.05499999999999Q36.795 32.125 36.269999999999996 32.93L29.27 54.0H25.735L21.255 38.95L16.389999999999997 54.0H12.854999999999997L6.869999999999996 33.245Q6.379999999999996 32.405 4.769999999999996 32.05499999999999L4.944999999999996 30.654999999999998H14.534999999999997L14.324999999999998 32.05499999999999Q12.889999999999997 32.125 12.119999999999997 32.825L16.214999999999996 47.525Z M41.275000000000006 34.435Q41.275000000000006 33.14 40.80250000000001 32.6675Q40.330000000000005 32.19499999999999 39.105000000000004 32.125L39.21000000000001 30.759999999999998Q39.665000000000006 30.654999999999998 41.10000000000001 30.409999999999997Q44.495000000000005 29.884999999999998 45.61500000000001 29.569999999999997L46.245000000000005 29.919999999999998V38.985Q48.205000000000005 36.78 51.215 36.78Q53.595000000000006 36.78 55.03 38.215Q56.465 39.65 56.465 42.17V51.69Q57.27000000000001 52.355 58.67 52.635L58.565000000000005 54.0H49.675000000000004L49.78000000000001 52.635Q50.830000000000005 52.425 51.495000000000005 51.69V42.485Q51.495000000000005 39.125 49.325 39.125Q47.400000000000006 39.125 46.245000000000005 41.015V51.655Q46.94500000000001 52.25 48.345000000000006 52.6L48.205000000000005 53.965H39.315000000000005L39.455000000000005 52.53Q40.61000000000001 52.285 41.275000000000006 51.655Z" fill="#fff"/></svg><span>Wayhome</span></div>
+    </div>
+  </section>
+
+  <section class="journey" id="how">
+    <div class="wrap">
+      <div class="j-head">
+        <span class="label">How it works</span>
+        <h2>From first search to move-in day</h2>
+        <p>Ten services, working as one, at every step a family takes.</p>
+      </div>
+
+      <article class="j-row reveal">
+        <div class="j-text">
+          <span class="step">Get found</span>
+          <h3>Be the community families find first</h3>
+          <ul class="j-list">
+            <li><b>Website Design</b><span>A site that answers families' questions and makes booking a tour easy.</span></li>
+            <li><b>SEO</b><span>Rank for the searches that matter in your town.</span></li>
+            <li><b>AI Optimization</b><span>Show up accurately when families ask AI assistants.</span></li>
+          </ul>
+        </div>
+        <div class="j-art">
+          <div class="mock card">
+            <div class="query"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#33403D" stroke-width="2.2"/><path d="m13 13 5 5" stroke="#33403D" stroke-width="2.2" stroke-linecap="round"/></svg><span class="typed" data-text="assisted living near me with memory care">assisted living near me with memory care</span></div>
+            <div class="tagline">AI overview</div>
+            <p class="summary">For memory care nearby, <mark>Maple Court Assisted Living</mark> offers a secure memory care wing, private suites and daily tours, according to its website and recent family reviews.</p>
+            <div class="result"><div class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 34 34"><path d="M4 16 17 5l13 11v14H4z" fill="#fff"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg></div><div><strong>Maple Court Assisted Living</strong><span>Assisted living and memory care</span><div class="chips"><b>Website</b><b>Schedule a tour</b></div></div></div>
+            <p class="caption">Example only. Maple Court is a made-up community.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="j-row flip reveal">
+        <div class="j-text">
+          <span class="step">Earn trust</span>
+          <h3>Look your best where families already look</h3>
+          <ul class="j-list">
+            <li><b>Google Business Profile</b><span>A complete, current listing that earns calls and directions.</span></li>
+            <li><b>Google reviews</b><span>A steady flow of fresh reviews, with a reply to every one.</span></li>
+            <li><b>Social Media Management</b><span>Real moments that show families daily life.</span></li>
+          </ul>
+        </div>
+        <div class="j-art map-art">
+          <div class="phone">
+            <video class="phone-vid" muted loop playsinline preload="none" poster="video/phone-map-poster.webp" aria-label="A person browsing a map on a phone">
+              <source src="video/phone-map-540.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="map-card mock">
+            <div class="mini-map" aria-hidden="true"><span class="ping"></span><span class="dot"></span></div>
+            <strong>Maple Court Assisted Living</strong>
+            <span class="rate"><b>4.8</b> <span class="stars" aria-label="4.8 out of 5 stars">★★★★★</span> 126 reviews</span>
+            <span class="open">Open for tours today</span>
+            <div class="chips"><b>Call</b><b>Directions</b><b>Website</b></div>
+          </div>
+          <div class="float-chip c1">New review, 5 stars</div>
+          <div class="float-chip c2">Directions requested</div>
+        </div>
+      </article>
+
+      <article class="j-row reveal">
+        <div class="j-text">
+          <span class="step">Convert</span>
+          <h3>Turn every inquiry into a tour on your calendar</h3>
+          <ul class="j-list">
+            <li><b>Lead Handling</b><span>Every call, form and chat answered fast, nights and weekends too.</span></li>
+            <li><b>Sales Training</b><span>Scripts and coaching that turn conversations into tours.</span></li>
+            <li><b>Sales &amp; Marketing Placement</b><span>A trained coordinator in your community, managed by us.</span></li>
+            <li><b>Analytics</b><span>One report: what each channel brought in, down to the move-in.</span></li>
+          </ul>
+        </div>
+        <div class="j-art">
+          <div class="mock dash">
+            <div class="dash-top"><div><span>Tours booked this month</span><b class="count" data-to="11">11</b></div>
+              <div class="bars" aria-hidden="true"><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:55%"></i><i style="--h:100%"></i></div></div>
+            <ul class="leads"><li><span class="av">S</span><div><b>Susan M.</b><span>Called back in 4 minutes</span></div><em class="tour">Tour Fri 10:00 AM</em></li><li><span class="av">M</span><div><b>Mark T.</b><span>Web form, answered same hour</span></div><em class="tour">Tour Sat 11:30 AM</em></li><li><span class="av">P</span><div><b>Patricia L.</b><span>After-hours call, answered</span></div><em class="tour">Tour Mon 2:00 PM</em></li></ul>
+            <div class="cal" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              <i class="">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="on">5</i><i class="on">6</i><i class="">7</i><i class="on">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="on">12</i><i class="on">13</i><i class="">14</i></div>
+            <p class="caption">Sample dashboard for illustration only.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="system" id="system">
+    <div class="wrap sys-cols">
+      <div>
+        <span class="label">One system</span>
+        <h2>Ten services. One system.</h2>
+        <p>Each piece feeds the next. Your website and search bring families in, your listing and reviews earn their trust, and lead handling turns their calls into tours. Analytics shows what every piece is worth.</p>
+        <div class="sys-actions"><a class="btn light" href="#services">See all services</a><a class="sys-link" href="#assessment">Get your free assessment <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="orbit" aria-label="Our ten services, connected">
+        <div class="ring" aria-hidden="true"><span class="runner"></span></div>
+        <div class="core"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.185 30.654999999999998H24.264999999999997L29.095 47.525L33.504999999999995 33.14Q32.629999999999995 32.3 30.705 32.05499999999999L30.88 30.654999999999998H38.614999999999995L38.44 32.05499999999999Q36.795 32.125 36.269999999999996 32.93L29.27 54.0H25.735L21.255 38.95L16.389999999999997 54.0H12.854999999999997L6.869999999999996 33.245Q6.379999999999996 32.405 4.769999999999996 32.05499999999999L4.944999999999996 30.654999999999998H14.534999999999997L14.324999999999998 32.05499999999999Q12.889999999999997 32.125 12.119999999999997 32.825L16.214999999999996 47.525Z M41.275000000000006 34.435Q41.275000000000006 33.14 40.80250000000001 32.6675Q40.330000000000005 32.19499999999999 39.105000000000004 32.125L39.21000000000001 30.759999999999998Q39.665000000000006 30.654999999999998 41.10000000000001 30.409999999999997Q44.495000000000005 29.884999999999998 45.61500000000001 29.569999999999997L46.245000000000005 29.919999999999998V38.985Q48.205000000000005 36.78 51.215 36.78Q53.595000000000006 36.78 55.03 38.215Q56.465 39.65 56.465 42.17V51.69Q57.27000000000001 52.355 58.67 52.635L58.565000000000005 54.0H49.675000000000004L49.78000000000001 52.635Q50.830000000000005 52.425 51.495000000000005 51.69V42.485Q51.495000000000005 39.125 49.325 39.125Q47.400000000000006 39.125 46.245000000000005 41.015V51.655Q46.94500000000001 52.25 48.345000000000006 52.6L48.205000000000005 53.965H39.315000000000005L39.455000000000005 52.53Q40.61000000000001 52.285 41.275000000000006 51.655Z" fill="#fff"/></svg><span>Wayhome</span></div>
+        <span class="node" style="left:50.00%;top:6.00%">Website Design</span><span class="node" style="left:75.86%;top:14.40%">Marketing</span><span class="node" style="left:91.85%;top:36.40%">SEO</span><span class="node" style="left:91.85%;top:63.60%">Google Business Profile</span><span class="node" style="left:75.86%;top:85.60%">AI Optimization</span><span class="node" style="left:50.00%;top:94.00%">Social Media</span><span class="node" style="left:24.14%;top:85.60%">Lead Handling</span><span class="node" style="left:8.15%;top:63.60%">Sales Training</span><span class="node" style="left:8.15%;top:36.40%">Placement</span><span class="node" style="left:24.14%;top:14.40%">Analytics</span>
       </div>
     </div>
   </section>
@@ -538,53 +776,6 @@
       <div class="solve-grid">
         <article class="solve-item"><h3>Rely less on referral companies</h3><p>Build the in-house marketing and sales that bring families straight to you, so you stop paying a month's rent for each move-in.</p></article><article class="solve-item"><h3>Market around move-ins, not clicks</h3><p>A plan built on what actually fills rooms in your area, with every dollar tied to inquiries, tours and move-ins.</p></article><article class="solve-item"><h3>Answer new leads first</h3><p>Families often call several communities at once. Fast replies, after-hours coverage and simple scripts help you reach them before anyone else.</p></article><article class="solve-item"><h3>Get marketing and sales on the same page</h3><p>Shared goals, one lead list and a clear handoff, so promising inquiries don't fall between teams.</p></article><article class="solve-item"><h3>Revive leads stuck in your pipeline</h3><p>Thoughtful follow-up for families who toured or called but haven't decided, timed to where they are in the decision.</p></article><article class="solve-item"><h3>Turn old leads into new tours</h3><p>Your past inquiries are a list of families who already know you. We help you reconnect and bring the right ones back.</p></article><article class="solve-item"><h3>Know what's working</h3><p>Clear tracking from first search to move-in, so you can see your cost per move-in and spend where it pays off.</p></article>
         <a class="solve-item cta" href="#assessment"><h3>Not sure which one is costing you most?</h3><p>Our free assessment shows you, in plain numbers.</p><span class="g-go">Get your free assessment <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="search" id="search">
-    <div class="wrap cols">
-      <div>
-        <span class="label">Search, reviews and AI visibility</span>
-        <h2>Show up wherever families look</h2>
-        <p class="lede">Families find care through Google search, maps, reviews and, more and more, by asking an AI assistant. These all feed each other: AI tools lean on your website, listings and reviews to decide what to say about you. We make sure every one of them points families to you.</p>
-        <div class="acc" id="acc">
-          <button aria-expanded="true" aria-controls="p0" data-view="0">AI answers</button>
-          <div class="panel" id="p0"><p>We ask ChatGPT, Gemini, Perplexity and Google's AI overview the questions families ask, then fix what they get wrong or leave out. Clear answers on your site, structured data, consistent listings and fresh reviews all help AI tools describe your community accurately and recommend you.</p></div>
-          <button aria-expanded="false" aria-controls="p1" data-view="1">Google search</button>
-          <div class="panel" id="p1" hidden><p>Pages for each level of care and nearby town, fast load times and clear answers, so you rank when families search.</p></div>
-          <button aria-expanded="false" aria-controls="p2" data-view="2">Google reviews</button>
-          <div class="panel" id="p2" hidden><p>Reviews are often the deciding factor for a family, and a signal Google and AI tools use too. We set up a simple, steady way to ask happy families for reviews, help you reply to every review, good or bad, and keep it all within Google's rules: no paying for reviews and no asking only the families you know are happy.</p></div>
-          <button aria-expanded="false" aria-controls="p3" data-view="3">Maps and listings</button>
-          <div class="panel" id="p3" hidden><p>A complete Google Business Profile with current photos, hours and services, and matching details on every directory, so you show up on the map when families search nearby.</p></div>
-        </div>
-      </div>
-      <div class="stage">
-        <span class="glow a" aria-hidden="true"></span>
-        <div class="card" aria-live="polite">
-          <div class="view" data-v="0">
-            <div class="query"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#33403D" stroke-width="2.2"/><path d="m13 13 5 5" stroke="#33403D" stroke-width="2.2" stroke-linecap="round"/></svg>Which assisted living near me has memory care?</div>
-            <div class="tagline">AI answer</div>
-            <p class="summary">For memory care nearby, <mark>Maple Court Assisted Living</mark> offers a secure memory care wing, private suites and daily tours, according to its website and recent family reviews.</p>
-            <div class="result"><div class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 34 34"><path d="M4 16 17 5l13 11v14H4z" fill="#fff"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg></div><div><strong>Maple Court Assisted Living</strong><span>Assisted living and memory care</span><div class="chips"><b>Website</b><b>Schedule a tour</b></div></div></div>
-          </div>
-          <div class="view" data-v="1" hidden>
-            <div class="query"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#33403D" stroke-width="2.2"/><path d="m13 13 5 5" stroke="#33403D" stroke-width="2.2" stroke-linecap="round"/></svg>assisted living near me</div>
-            <div class="tagline">Top result</div>
-            <div class="result" style="border:0;padding-top:.4rem"><div class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 34 34"><path d="M4 16 17 5l13 11v14H4z" fill="#fff"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg></div><div><strong>Maple Court Assisted Living | Memory care and tours</strong><span>Private suites, chef-prepared meals and a secure memory care wing. See pricing and book a tour online.</span><div class="chips"><b>Levels of care</b><b>Pricing</b><b>Tour</b></div></div></div>
-          </div>
-          <div class="view" data-v="3" hidden>
-            <div class="map" aria-hidden="true"></div>
-            <div class="result"><div class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 34 34"><path d="M4 16 17 5l13 11v14H4z" fill="#fff"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg></div><div><strong>Maple Court Assisted Living</strong><span><span class="stars" aria-label="Five star rating">★★★★★</span> Open for tours today</span><div class="chips"><b>Directions</b><b>Call</b><b>Website</b></div></div></div>
-          </div>
-          <div class="view" data-v="2" hidden>
-            <div class="rev-head"><div class="pin" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 34 34"><path d="M4 16 17 5l13 11v14H4z" fill="#fff"/><circle cx="17" cy="19" r="5" fill="#BE7A6C"/></svg></div><div><strong>Maple Court Assisted Living</strong><span>Google reviews</span></div></div>
-            <div class="rev-score"><b>4.8</b><span class="stars" aria-label="4.8 out of 5 stars">★★★★★</span><span>126 reviews</span></div>
-            <div class="rev-bars" aria-hidden="true"><div><span>5</span><i style="--w:86%"></i></div><div><span>4</span><i style="--w:9%"></i></div><div><span>3</span><i style="--w:3%"></i></div><div><span>2</span><i style="--w:1%"></i></div><div><span>1</span><i style="--w:1%"></i></div></div>
-            <ul class="rev-facts"><li>Newest review: 3 days ago</li><li>Every review answered within a day</li></ul>
-          </div>
-          <p class="caption">Example only. Maple Court is a made-up community.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -687,6 +878,20 @@
     </div>
   </section>
 
+
+  <section class="compare" id="compare">
+    <div class="wrap">
+      <span class="label">Why it's different</span>
+      <h2>Wayhome or a referral site?</h2>
+      <p class="cmp-lede">Both can bring families to your door. Here's what's different after that.</p>
+      <div class="cmp" role="table" aria-label="Wayhome compared with referral sites">
+        <div class="cmp-row head" role="row"><span role="columnheader"></span><span role="columnheader" class="us">Wayhome</span><span role="columnheader">Referral sites</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Who owns the family relationship</span><span role="cell" class="us">You do</span><span role="cell">The referral company</span></div><div class="cmp-row" role="row"><span role="rowheader">What you pay</span><span role="cell" class="us">One flat monthly fee</span><span role="cell">A fee for each move-in, often about a month's rent</span></div><div class="cmp-row" role="row"><span role="rowheader">Who else hears about the family</span><span role="cell" class="us">Only you</span><span role="cell">Usually several other communities</span></div><div class="cmp-row" role="row"><span role="rowheader">Your data</span><span role="cell" class="us">Every lead, source and result is yours</span><span role="cell">Only what they choose to share</span></div><div class="cmp-row" role="row"><span role="rowheader">When you stop paying</span><span role="cell" class="us">Your website, listings and reviews keep working</span><span role="cell">The leads stop</span></div>
+      </div>
+      <p class="cmp-note">Referral fees and practices vary by company and contract. Typical fee based on A Place for Mom's published model.</p>
+    </div>
+  </section>
+
   <section class="guides" id="guides">
     
     <div class="wrap" style="position:relative;z-index:1">
@@ -777,8 +982,40 @@
     </div>
   </div>
 </footer>
+<button class="to-top" id="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <script>
+
+  // Story animations: reveal sections as they scroll into view; count-up and calendar chips run once.
+  (function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (e) { e.classList.add('in'); }); }
+    else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in'); io.unobserve(e.target);
+          var c = e.target.querySelector('.count');
+          if (c) { var to = +c.dataset.to, n = 0; c.textContent = '0'; var t = setInterval(function () { c.textContent = ++n; if (n >= to) clearInterval(t); }, 70); }
+        });
+      }, { threshold: 0.25 });
+      els.forEach(function (e) { io.observe(e); });
+    }
+    // phone video plays only while visible
+    var pv = document.querySelector('.phone-vid');
+    if (pv && !reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = pv.play(); if (p) p.catch(function () {}); } else pv.pause(); }); }, { threshold: 0.3 }).observe(pv);
+    }
+    // back-to-top button
+    var top = document.getElementById('to-top');
+    if (top) {
+      var onScroll = function () { top.classList.toggle('show', window.scrollY > 700); };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); document.querySelector('.skip').focus({ preventScroll: true }); });
+    }
+  })();
+
   // Contact and newsletter forms open the visitor's email app. Replace hello@example.com with your real address.
   function mail(subject, body) {
     window.location.href = 'mailto:hello@example.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -798,7 +1035,7 @@
     var PAUSE = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
     var PLAY = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
     function setup(v, btn, lazy) {
-      if (reduce || saver) return;
+      if (!v || !btn || reduce || saver) return;
       var userPaused = false;
       function start() { var p = v.play(); if (p) p.catch(function () {}); }
       btn.hidden = false;
