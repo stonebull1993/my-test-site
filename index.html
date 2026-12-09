@@ -64,7 +64,7 @@
   .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 0 .8rem}
   .logo{display:flex;align-items:center;gap:.5rem;font-family:var(--serif);font-weight:700;font-size:1.5rem;color:var(--sage-ink);text-decoration:none}
   .logo .lt{display:grid;line-height:1.05} .logo .lt b{font-weight:700} .logo .lt small{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.02em;color:var(--clay);margin-top:.12rem}
-  nav ul{display:flex;gap:1.8rem;list-style:none;font-weight:700}
+  nav ul{display:flex;gap:1.5rem;list-style:none;font-weight:700}
   nav a{text-decoration:none;color:var(--text)} nav a:hover{color:var(--clay)}
   .bar .btn{padding:.55rem 1.15rem;font-size:1rem}
   @media (max-width:860px){nav,.util{display:none}.bar{padding-top:.8rem}}
@@ -191,6 +191,57 @@
   .spot li::before{content:"";position:absolute;left:0;top:.5em;width:.7rem;height:.7rem;border-radius:3px;background:var(--clay-light)}
   .spot p{margin-top:1rem}
   @media (max-width:860px){.spot .cols{grid-template-columns:1fr;gap:2.5rem}}
+
+  /* services */
+  .svc-sec{padding:6rem 0;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent) left top/min(42rem,75%) min(42rem,100%) no-repeat,radial-gradient(closest-side,transparent calc(100% - 2px),rgba(255,255,255,.75) calc(100% - 1.5px),rgba(255,255,255,.75) calc(100% - .5px),transparent 100%) right 5% top 3rem/15rem 15rem no-repeat,var(--cream)}
+  .svc-head{max-width:44rem} .svc-head p{margin-top:.8rem}
+  .svc-grid{margin-top:2.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .svc-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.4rem;text-decoration:none;transition:border-color .25s,box-shadow .25s,transform .25s}
+  .svc-card:hover{border-color:var(--sand);box-shadow:0 18px 34px -24px rgba(150,130,100,.9);transform:translateY(-2px)}
+  .svc-ic{width:3rem;height:3rem;border-radius:12px;background:var(--cream);color:var(--sage);display:grid;place-items:center}
+  .svc-card h3{font-size:1.35rem;color:var(--clay);margin-top:.9rem}
+  .svc-card .promise{font-weight:700;color:var(--sage-ink);margin-top:.3rem;font-size:1.02rem}
+  .svc-card ul{list-style:none;margin-top:.8rem;display:grid;gap:.4rem}
+  .svc-card li{padding-left:1.2rem;position:relative;font-size:.98rem;line-height:1.45}
+  .svc-card li::before{content:"";position:absolute;left:0;top:.48em;width:.55rem;height:.55rem;border-radius:3px;background:var(--clay-light)}
+  .svc-go{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--sage-ink);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+  .svc-go:hover{color:var(--clay)}
+  .svc-card.cta{background:var(--sage);border-color:var(--sage)} .svc-card.cta h3,.svc-card.cta .svc-go{color:var(--white)} .svc-card.cta p{color:#E1E9E7;margin-top:.5rem}
+  .svc-card.cta:hover{background:var(--sage-deep)}
+  @media (prefers-reduced-motion:reduce){.svc-card{transition:none}.svc-card:hover{transform:none}}
+  @media (max-width:1100px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+
+  /* who we serve */
+  .who{padding:5.5rem 0}
+  .who h2{max-width:24ch}
+  .who-grid{margin-top:2.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem 2rem}
+  .who-item{border-top:3px solid var(--sage);padding-top:1rem}
+  .who-item h3{font-size:1.25rem} .who-item p{margin-top:.35rem;color:var(--muted);font-size:1.02rem}
+  @media (max-width:900px){.who-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.who-grid{grid-template-columns:1fr}}
+
+  /* results */
+  .results{padding:6rem 0}
+  .results .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+  .results p{margin-top:.8rem}
+  .met-grid{margin-top:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem}
+  .met{border-left:3px solid var(--clay-light);padding-left:.8rem}
+  .met h3{font-size:1.1rem} .results .met p{margin-top:.1rem;font-size:.95rem;color:var(--muted)}
+  .report{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.6rem;box-shadow:0 30px 60px -34px rgba(150,130,100,.85)}
+  .rep-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+  .rep-top strong{font-family:var(--serif);font-size:1.3rem;color:var(--sage-ink)} .rep-top span{font-size:.9rem;color:var(--muted)}
+  .rep-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1rem}
+  .rep-kpis div{background:var(--cream);border-radius:12px;padding:.7rem .6rem;text-align:center}
+  .rep-kpis b{display:block;font-family:var(--serif);font-size:1.45rem;color:var(--clay)} .rep-kpis span{font-size:.82rem;color:var(--muted)}
+  .rep-bars{margin-top:1.2rem;display:grid;gap:.5rem}
+  .rep-bars > span{font-weight:700;color:var(--sage-ink);font-size:.95rem}
+  .rep-bars div{display:grid;grid-template-columns:9.5rem 1fr 1.2rem;gap:.6rem;align-items:center;font-size:.9rem}
+  .rep-bars em{font-style:normal;color:var(--muted)} .rep-bars b{text-align:right}
+  .rep-bars i{display:block;height:.55rem;border-radius:999px;background:linear-gradient(90deg,var(--sage) var(--w),var(--cream-deep) var(--w))}
+  .results .rep-note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+  @media (max-width:900px){.results .cols{grid-template-columns:1fr}}
+  @media (max-width:480px){.rep-kpis{grid-template-columns:1fr 1fr}.rep-bars div{grid-template-columns:7.5rem 1fr 1rem}}
 
   /* your team / our experts */
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.4rem 0 1.8rem}
@@ -390,10 +441,10 @@
       <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.185 30.654999999999998H24.264999999999997L29.095 47.525L33.504999999999995 33.14Q32.629999999999995 32.3 30.705 32.05499999999999L30.88 30.654999999999998H38.614999999999995L38.44 32.05499999999999Q36.795 32.125 36.269999999999996 32.93L29.27 54.0H25.735L21.255 38.95L16.389999999999997 54.0H12.854999999999997L6.869999999999996 33.245Q6.379999999999996 32.405 4.769999999999996 32.05499999999999L4.944999999999996 30.654999999999998H14.534999999999997L14.324999999999998 32.05499999999999Q12.889999999999997 32.125 12.119999999999997 32.825L16.214999999999996 47.525Z M41.275000000000006 34.435Q41.275000000000006 33.14 40.80250000000001 32.6675Q40.330000000000005 32.19499999999999 39.105000000000004 32.125L39.21000000000001 30.759999999999998Q39.665000000000006 30.654999999999998 41.10000000000001 30.409999999999997Q44.495000000000005 29.884999999999998 45.61500000000001 29.569999999999997L46.245000000000005 29.919999999999998V38.985Q48.205000000000005 36.78 51.215 36.78Q53.595000000000006 36.78 55.03 38.215Q56.465 39.65 56.465 42.17V51.69Q57.27000000000001 52.355 58.67 52.635L58.565000000000005 54.0H49.675000000000004L49.78000000000001 52.635Q50.830000000000005 52.425 51.495000000000005 51.69V42.485Q51.495000000000005 39.125 49.325 39.125Q47.400000000000006 39.125 46.245000000000005 41.015V51.655Q46.94500000000001 52.25 48.345000000000006 52.6L48.205000000000005 53.965H39.315000000000005L39.455000000000005 52.53Q40.61000000000001 52.285 41.275000000000006 51.655Z" fill="#fff"/></svg><span class="lt"><b>Wayhome</b><small>Senior Services</small></span></a>
       <nav aria-label="Main"><ul>
         <li><a href="#services">Services</a></li>
-        <li><a href="#search">Search and AI</a></li>
-        <li><a href="#stories">Social media</a></li>
-        <li><a href="#calculator">Calculator</a></li>
-        <li><a href="#guides">Guides</a></li>
+        <li><a href="#who">Who we serve</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#calculator">Revenue calculator</a></li>
+        <li><a href="blog.html">Blog</a></li>
       </ul></nav>
       <a class="btn" href="#contact">Book a call</a>
     </div>
@@ -418,7 +469,7 @@
     </div>
   </section>
 
-  <section class="intro center" id="services">
+  <section class="intro center" id="intro">
     
     <div class="wrap" style="position:relative;z-index:1">
       <span class="label">Built for senior living</span>
@@ -430,6 +481,30 @@
         </video>
         <button class="vid-toggle" id="intro-toggle" aria-label="Pause video" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg></button>
         <div class="tag"><strong>Real moments, real trust</strong>Families choose communities that feel warm before they ever visit.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-sec" id="services">
+    <div class="wrap">
+      <div class="svc-head">
+        <span class="label">Services</span>
+        <h2>Everything you need to fill rooms directly</h2>
+        <p>Use one service or all seven. We build, run and report on each one, side by side with your team.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc-card"><span class="svc-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="16" rx="2.5"/><path d="M3 10h22M7 25h14"/></svg></span><h3>Website Design</h3><p class="promise">A website built to book tours.</p><ul><li>Mobile-friendly, easy to read at any age</li><li>Levels of care, pricing approach and floor plans</li><li>Tour booking and inquiry forms that reach your team</li><li>Pages your staff can update themselves</li></ul><a class="svc-go" href="#contact" data-interest="Website Design" aria-label="Ask about Website Design">Ask about this service <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="svc-card"><span class="svc-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V11l14-6v18L4 17z"/><path d="M18 9a5 5 0 0 1 0 10M8 18l2 6h3l-1-5"/></svg></span><h3>Marketing</h3><p class="promise">A plan built around move-ins, not clicks.</p><ul><li>Positioning against the communities near you</li><li>Paid search and social ads</li><li>Email follow-up for families still deciding</li><li>Every dollar tied to tours and move-ins</li></ul><a class="svc-go" href="#contact" data-interest="Marketing" aria-label="Ask about Marketing">Ask about this service <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="svc-card"><span class="svc-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M17 17l7 7"/><path d="M12 8v4l3 2"/></svg></span><h3>SEO</h3><p class="promise">Rank where families search nearby.</p><ul><li>Google Business Profile setup and upkeep</li><li>Consistent listings on every directory</li><li>Pages for each level of care and nearby town</li><li>A steady program for Google reviews</li></ul><a class="svc-go" href="#contact" data-interest="SEO" aria-label="Ask about SEO">Ask about this service <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="svc-card"><span class="svc-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l2.2 6.3L22.5 11.5 16.2 13.7 14 20l-2.2-6.3L5.5 11.5l6.3-2.2z"/><path d="M22 19l.9 2.1 2.1.9-2.1.9L22 25l-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><h3>AI Optimization</h3><p class="promise">Be the answer AI assistants give.</p><ul><li>Monthly checks in ChatGPT, Gemini, Perplexity and Google's AI overview</li><li>Structured data that describes your care</li><li>Clear answers to the questions families ask</li><li>Fixes when AI tools get you wrong</li></ul><a class="svc-go" href="#contact" data-interest="AI Optimization" aria-label="Ask about AI Optimization">Ask about this service <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="svc-card"><span class="svc-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l11-5 11 5-11 5z"/><path d="M8 11.5V18c3 2.5 9 2.5 12 0v-6.5M25 9v7"/></svg></span><h3>Sales Training</h3><p class="promise">Turn more inquiries into tours.</p><ul><li>A speed-to-lead process for every call and form</li><li>Call, tour and follow-up scripts</li><li>Coaching for your sales and front-desk staff</li><li>CRM setup so no family slips through</li></ul><a class="svc-go" href="#contact" data-interest="Sales Training" aria-label="Ask about Sales Training">Ask about this service <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="svc-card"><span class="svc-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="9" r="4.5"/><path d="M5 25c0-5 4-8 9-8s9 3 9 8"/><path d="M19.5 13.5l2 2 3.5-4"/></svg></span><h3>Sales & Marketing Placement</h3><p class="promise">A trained coordinator in your community.</p><ul><li>We hire, train and manage them</li><li>They answer calls, give tours and guide each family</li><li>One flat monthly fee, no payroll or turnover for you</li><li>We train your team to take over when you're ready</li></ul><a class="svc-go" href="#contact" data-interest="Sales & Marketing Placement" aria-label="Ask about Sales & Marketing Placement">Ask about this service <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="svc-card"><span class="svc-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="20" height="20" rx="6"/><circle cx="14" cy="14" r="4.5"/><circle cx="19.5" cy="8.5" r="1" /></svg></span><h3>Social Media Management</h3><p class="promise">Show families real life, every week.</p><ul><li>A monthly content calendar we plan with you</li><li>Facebook and Instagram posting and replies</li><li>Events and activities, always with resident consent</li><li>Ads to promote open houses and tours</li></ul><a class="svc-go" href="#contact" data-interest="Social Media Management" aria-label="Ask about Social Media Management">Ask about this service <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
+        <a class="svc-card cta" href="#assessment"><h3>Not sure where to start?</h3><p>Our free sales and marketing assessment shows which services will fill rooms fastest for you.</p><span class="svc-go">Get your free assessment <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="who" id="who">
+    <div class="wrap">
+      <span class="label">Who we serve</span>
+      <h2>Built for senior living, from 6 beds to 60 communities</h2>
+      <div class="who-grid">
+        <div class="who-item"><h3>Assisted living communities</h3><p>Single communities that want more tours and less dependence on referral fees.</p></div><div class="who-item"><h3>Memory care</h3><p>Programs where families need extra reassurance before they ever visit.</p></div><div class="who-item"><h3>Independent living and CCRCs</h3><p>Campuses that need to reach active older adults as well as their families.</p></div><div class="who-item"><h3>Small residential homes</h3><p>Homes with 2 to 16 beds, many with no website yet, competing with much bigger brands.</p></div><div class="who-item"><h3>Multi-community operators</h3><p>Owners of a few to dozens of buildings who want one partner and consistent results.</p></div><div class="who-item"><h3>New and repositioned communities</h3><p>Lease-ups and renovations that need to fill rooms quickly.</p></div>
       </div>
     </div>
   </section>
@@ -463,18 +538,6 @@
       <div class="solve-grid">
         <article class="solve-item"><h3>Rely less on referral companies</h3><p>Build the in-house marketing and sales that bring families straight to you, so you stop paying a month's rent for each move-in.</p></article><article class="solve-item"><h3>Market around move-ins, not clicks</h3><p>A plan built on what actually fills rooms in your area, with every dollar tied to inquiries, tours and move-ins.</p></article><article class="solve-item"><h3>Answer new leads first</h3><p>Families often call several communities at once. Fast replies, after-hours coverage and simple scripts help you reach them before anyone else.</p></article><article class="solve-item"><h3>Get marketing and sales on the same page</h3><p>Shared goals, one lead list and a clear handoff, so promising inquiries don't fall between teams.</p></article><article class="solve-item"><h3>Revive leads stuck in your pipeline</h3><p>Thoughtful follow-up for families who toured or called but haven't decided, timed to where they are in the decision.</p></article><article class="solve-item"><h3>Turn old leads into new tours</h3><p>Your past inquiries are a list of families who already know you. We help you reconnect and bring the right ones back.</p></article><article class="solve-item"><h3>Know what's working</h3><p>Clear tracking from first search to move-in, so you can see your cost per move-in and spend where it pays off.</p></article>
         <a class="solve-item cta" href="#assessment"><h3>Not sure which one is costing you most?</h3><p>Our free assessment shows you, in plain numbers.</p><span class="g-go">Get your free assessment <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="tiles center" id="websites">
-    
-    <div class="wrap" style="position:relative;z-index:1">
-      <span class="label">What we do</span>
-      <h2>Everything families see before they call</h2>
-      <p style="margin-top:.8rem">Use one service or all of them. We build, run and report on each one.</p>
-      <div class="tile-row">
-        <a class="tile" href="#websites"><h3>Websites</h3><p>Sites built around the questions families ask.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#search"><h3>Local SEO</h3><p>Rank on Google and maps in your area.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#search"><h3>AI search</h3><p>Show up accurately in ChatGPT, Gemini and AI overviews.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#stories"><h3>Social media</h3><p>Warm, steady posts that show real life.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#search"><h3>Google reviews</h3><p>Earn more reviews and reply to every one, within Google's rules.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="tile" href="#assessment"><h3>Monthly reporting</h3><p>Inquiries, tours and rankings in one short report.</p><span>Explore <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -557,6 +620,34 @@
     </div>
   </section>
 
+  <section class="results" id="results">
+    <div class="wrap cols">
+      <div>
+        <span class="label">Results</span>
+        <h2>We measure what fills rooms</h2>
+        <p>Every month you get a short report you can read in five minutes. It tracks the numbers that lead to move-ins, not vanity numbers like likes and impressions.</p>
+        <div class="met-grid">
+          <div class="met"><h3>Inquiries</h3><p>Calls, forms and chats, by source</p></div><div class="met"><h3>Speed to first reply</h3><p>How fast every new lead hears back</p></div><div class="met"><h3>Tours booked</h3><p>And how many show up</p></div><div class="met"><h3>Move-ins</h3><p>The number that matters most</p></div><div class="met"><h3>Cost per move-in</h3><p>Across every channel you pay for</p></div><div class="met"><h3>Referral fees saved</h3><p>Move-ins you didn't pay a referral company for</p></div><div class="met"><h3>Google rating and reviews</h3><p>Count, recency and reply rate</p></div><div class="met"><h3>AI mentions</h3><p>How often AI assistants recommend you</p></div>
+        </div>
+      </div>
+      <div class="report" aria-label="Sample monthly report">
+        <div class="rep-top"><strong>Monthly report</strong><span>Sample, made-up community</span></div>
+        <div class="rep-kpis">
+          <div><b>42</b><span>Inquiries</span></div><div><b>11 min</b><span>Avg. first reply</span></div>
+          <div><b>17</b><span>Tours</span></div><div><b>6</b><span>Move-ins</span></div>
+        </div>
+        <div class="rep-bars" aria-hidden="true">
+          <span>Move-ins by source</span>
+          <div><em>Website and search</em><i style="--w:50%"></i><b>3</b></div>
+          <div><em>Google listing</em><i style="--w:17%"></i><b>1</b></div>
+          <div><em>Professional referrals</em><i style="--w:17%"></i><b>1</b></div>
+          <div><em>Referral sites</em><i style="--w:17%"></i><b>1</b></div>
+        </div>
+        <p class="rep-note">Sample numbers for illustration only.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="stats center">
     <div class="wrap">
       <span class="label">Why it matters now</span>
@@ -571,7 +662,7 @@
   <section class="calc" id="calculator">
     <div class="wrap">
       <div class="intro-text">
-        <span class="label">Vacancy calculator</span>
+        <span class="label">Revenue calculator</span>
         <h2>What empty rooms are costing you</h2>
         <p>Every day a room sits empty is rent you don't get back. Enter your numbers to see how much revenue your community leaves on the table each year.</p>
       </div>
@@ -675,10 +766,10 @@
           <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm5 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.4c0-1.4 0-3.1-2-3.1s-2.2 1.5-2.2 3V21H11z"/></svg></a>
         </div>
       </div>
-      <div><h3>Services</h3><ul><li><a href="#websites">Websites</a></li><li><a href="#search">Local SEO</a></li><li><a href="#search">AI search</a></li><li><a href="#stories">Social media</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="#assessment">Free assessment</a></li><li><a href="#solve">What we fix</a></li><li><a href="#calculator">Vacancy calculator</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h3>Services</h3><ul><li><a href="#services">Website Design</a></li><li><a href="#services">Marketing</a></li><li><a href="#services">SEO</a></li><li><a href="#services">AI Optimization</a></li><li><a href="#services">Sales Training</a></li><li><a href="#services">Sales & Marketing Placement</a></li><li><a href="#services">Social Media Management</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#assessment">Free assessment</a></li><li><a href="#solve">What we fix</a></li><li><a href="#results">Results</a></li><li><a href="#calculator">Revenue calculator</a></li><li><a href="blog.html">Blog</a></li><li><a href="#guides">Guides</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="#contact">Book a call</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li></ul></div>
-      <div><h3>Who we serve</h3><ul><li>Assisted living</li><li>Memory care</li><li>Independent living</li><li>Small residential homes</li></ul></div>
+      <div><h3>Who we serve</h3><ul><li><a href="#who">Assisted living</a></li><li><a href="#who">Memory care</a></li><li><a href="#who">Independent living</a></li><li><a href="#who">Small residential homes</a></li></ul></div>
     </div>
     <div class="legal">
       <span>© 2026 Wayhome Senior Services. All rights reserved. <a href="privacy.html">Privacy policy</a></span>
@@ -723,6 +814,14 @@
     setup(document.getElementById('hero-video'), document.getElementById('hero-toggle'));
     setup(document.getElementById('intro-video'), document.getElementById('intro-toggle'));
   })();
+
+  // Service cards prefill the contact message with the service they asked about.
+  document.querySelectorAll('[data-interest]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var m = document.querySelector('#contact-form textarea');
+      if (m && (!m.value || m.value.indexOf("I'm interested in") === 0)) m.value = "I'm interested in " + a.dataset.interest + '.';
+    });
+  });
 
   // Assessment cards pre-select what to look at first in the contact form.
   document.querySelectorAll('[data-focus]').forEach(function (a) {
