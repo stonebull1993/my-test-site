@@ -193,22 +193,30 @@
   .svc-sec{padding:6rem 0;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent) left top/min(42rem,75%) min(42rem,100%) no-repeat,radial-gradient(closest-side,transparent calc(100% - 2px),rgba(255,255,255,.75) calc(100% - 1.5px),rgba(255,255,255,.75) calc(100% - .5px),transparent 100%) right 5% top 3rem/15rem 15rem no-repeat,var(--cream)}
   .svc-head{max-width:44rem} .svc-head p{margin-top:.8rem}
   .svc-grid{margin-top:2.4rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
-  .svc-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.3rem;text-decoration:none;transition:border-color .25s,box-shadow .25s,transform .25s}
-  .svc-card:hover{border-color:var(--sand);box-shadow:0 18px 34px -24px rgba(150,130,100,.9);transform:translateY(-2px)}
+  .svc-card{perspective:1200px}
+  .flip{display:grid;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+  .face{grid-area:1/1;display:flex;flex-direction:column;border-radius:18px;padding:1.3rem;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .front{background:var(--white);border:1px solid var(--line)}
+  .back{background:var(--sage);color:#E8EEEC;transform:rotateY(180deg)}
+  @media (hover:hover){.svc-card:hover .flip{transform:rotateY(180deg)}}
+  .svc-card:focus-within .flip,.svc-card.flipped .flip{transform:rotateY(180deg)}
   .svc-ic{width:3rem;height:3rem;border-radius:12px;background:var(--cream);color:var(--sage);display:grid;place-items:center}
-  .svc-card h3{font-size:1.25rem;color:var(--clay);margin-top:.9rem}
-  .svc-card .promise{font-weight:700;color:var(--sage-ink);margin-top:.3rem;font-size:1.02rem}
-  .svc-card ul{list-style:none;margin-top:.8rem;display:grid;gap:.4rem}
-  .svc-card li{padding-left:1.2rem;position:relative;font-size:.98rem;line-height:1.45}
-  .svc-card li::before{content:"";position:absolute;left:0;top:.48em;width:.55rem;height:.55rem;border-radius:3px;background:var(--clay-light)}
-  .svc-go{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--sage-ink);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
-  .svc-go:hover{color:var(--clay)}
+  .front h3{font-size:1.25rem;color:var(--clay);margin-top:.9rem}
+  .front .promise{font-weight:700;color:var(--sage-ink);margin-top:.3rem;font-size:1.02rem}
+  .front .hint{margin-top:auto;padding-top:1rem;font-size:.92rem;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:.35rem}
+  .back h3{font-size:1.2rem;color:var(--white)}
+  .back ul{list-style:none;margin-top:.9rem;display:grid;gap:.55rem}
+  .back li{padding-left:1.2rem;position:relative;font-size:1rem;line-height:1.45}
+  .back li::before{content:"";position:absolute;left:0;top:.48em;width:.55rem;height:.55rem;border-radius:3px;background:var(--clay-light)}
+  .svc-go{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--white);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+  .svc-go:hover{text-decoration:underline}
+  .svc-strip .svc-go{margin:0;padding:0;color:var(--white)}
  .svc-card.cta h3,.svc-card.cta .svc-go{color:var(--white)} .svc-card.cta p{color:#E1E9E7;margin-top:.5rem}
   .svc-strip{margin-top:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--sage);color:#E8EEEC;border-radius:16px;padding:1rem 1.4rem;text-decoration:none}
   .svc-strip b{color:var(--white);font-family:var(--serif);font-size:1.15rem;margin-right:.3rem}
   .svc-strip .svc-go{margin:0;padding:0;color:var(--white)}
   .svc-strip:hover{background:var(--sage-deep)}
-  @media (prefers-reduced-motion:reduce){.svc-card{transition:none}.svc-card:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){.flip{transition:none;transform:none !important}.back{transform:none;opacity:0;transition:opacity .2s}.front{transition:opacity .2s}.svc-card:hover .back,.svc-card:focus-within .back,.svc-card.flipped .back{opacity:1}.svc-card:hover .front,.svc-card:focus-within .front,.svc-card.flipped .front{opacity:0}}
   @media (max-width:1180px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:600px){.svc-grid{grid-template-columns:1fr}.svc-card.cta{grid-column:auto}}
 
