@@ -3,18 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog | Wayhome Senior Services</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' mailto: https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Blog | WayHome Marketing</title>
 <meta name="description" content="Practical ideas on websites, search, Google reviews, AI search and sales for assisted living and memory care communities.">
 <link rel="canonical" href="https://wayhomemarketing.com/blog.html">
 <meta name="theme-color" content="#4A6A65">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Wayhome Senior Services | Be the community families find first">
-<meta property="og:description" content="Websites, local SEO, AI search optimization and social media for assisted living communities.">
-<meta property="og:url" content="https://wayhomemarketing.com/">
-<meta property="og:image" content="https://wayhomemarketing.com/video/dancing-poster.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/Carlito-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Caladea-Bold.woff" as="font" type="font/woff" crossorigin>
 <style>
@@ -64,7 +60,7 @@
   nav ul{display:flex;gap:1.5rem;list-style:none;font-weight:700}
   nav a{text-decoration:none;color:var(--text)} nav a:hover{color:var(--clay)}
   .bar .btn{padding:.55rem 1.15rem;font-size:1rem}
-  @media (max-width:860px){nav,.util{display:none}.bar{padding-top:.8rem}}
+  @media (max-width:860px){nav[aria-label="Main"],.util{display:none}.bar{padding-top:.8rem}}
 
   /* hero: full-bleed photo, centered message */
   .hero{min-height:min(40rem,82vh);display:grid;place-items:center;text-align:center;color:var(--white);overflow:hidden;isolation:isolate}
@@ -389,7 +385,7 @@
   .contact .body > p{margin-top:.8rem;color:#E8EEEC}
   form{margin-top:1.6rem;display:grid;gap:.9rem}
   label{font-weight:700;font-size:.98rem;display:grid;gap:.3rem}
-  input,select,textarea{font:inherit;font-size:1.03rem;padding:.7rem .9rem;border-radius:10px;border:2px solid transparent;background:var(--white);color:var(--text)}
+  input,select,textarea{font:inherit;font-size:1.03rem;padding:.7rem .9rem;border-radius:10px;border:2px solid #8A9490;background:var(--white);color:var(--text)}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--clay-light)}
   textarea{min-height:5.5rem;resize:vertical}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
@@ -560,6 +556,8 @@
   .cmp-row > span:first-child{font-weight:700;color:var(--sage-ink)}
   .cmp-row .us{background:#EEF4F2;color:var(--sage-ink);font-weight:700}
   .cmp-row.head .us{background:var(--sage);color:var(--white)}
+  .ex-note{display:block;margin-top:.7rem;font-size:.8rem;color:var(--muted)}
+  .conn-note{margin-top:.4rem;font-size:.85rem;color:var(--muted)}
   .cmp-note{margin-top:.9rem;font-size:.88rem;color:var(--muted)}
   @media (max-width:700px){.cmp-row{grid-template-columns:1fr 1fr}.cmp-row > span:first-child{grid-column:1/-1;background:var(--cream);padding-bottom:.4rem}.cmp-row.head > span:first-child{display:none}}
 
@@ -569,24 +567,149 @@
   @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 
 
-  .blog-hero{padding:4.5rem 0 2.5rem;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent) right top/min(40rem,70%) min(40rem,100%) no-repeat,var(--cream)}
-  .blog-hero h1{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--clay)}
-  .blog-hero p{margin-top:.8rem;font-size:1.2rem}
-  .posts{padding:3rem 0 5rem;background:var(--cream)}
+  [hidden]{display:none!important}
+  .bar .btn{white-space:nowrap}
+  @media (max-width:420px){.bar .btn{padding:.5rem .9rem;font-size:.95rem}.logo .lt small{font-size:.7rem}}
+  @media (max-width:360px){.bar .btn{display:none}.menu-btn{margin-left:auto}}
+  /* ---- mobile menu ---- */
+  .menu-btn{display:none;background:none;border:2px solid var(--line);border-radius:12px;width:2.8rem;height:2.8rem;place-items:center;color:var(--sage-ink);cursor:pointer;margin-left:.6rem}
+  .menu-btn:hover{border-color:var(--sage-light)}
+  .mnav{border-top:1px solid var(--line);padding:.4rem 0 1rem}
+  .mnav ul{list-style:none;display:grid}
+  .mnav a{display:block;padding:.8rem .2rem;font-weight:700;font-size:1.1rem;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line)}
+  .mnav a:hover{color:var(--clay)}
+  @media (max-width:860px){.menu-btn{display:grid}.bar .btn{margin-left:auto}}
+  @media (min-width:861px){.mnav{display:none}}
+
+  /* ---- forms: errors, loading, success ---- */
+  .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .check{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;align-items:start;font-weight:400;font-size:.98rem}
+  .check input{width:1.35rem;height:1.35rem;margin-top:.15rem;accent-color:var(--clay);padding:0}
+  .check .err{grid-column:2}
+  .check a,.note a{color:inherit}
+  .err{font-weight:700;font-size:.92rem;color:#FFE1D8}
+  .err::before{content:"! ";}
+  input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#FFB4A3;box-shadow:0 0 0 3px rgba(255,180,163,.35)}
+  .form-error{background:var(--white);color:var(--clay-deep);border-radius:12px;padding:.8rem 1rem;font-weight:700}
+  .form-error a{color:var(--clay-deep)}
+  .form-ok{margin-top:1.6rem;background:var(--white);color:var(--text);border-radius:16px;padding:1.4rem 1.5rem}
+  .form-ok:focus{outline:none}
+  .form-ok h3{font-family:var(--serif);color:var(--sage-ink);font-size:1.35rem}
+  .form-ok p{margin-top:.5rem}
+  .form-ok .ok-ic{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#E4EFEB;color:var(--sage);margin-bottom:.6rem}
+  .btn .spin{display:none;width:1rem;height:1rem;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+  .btn.loading .spin{display:inline-block}
+  .btn[disabled]{opacity:.8;cursor:progress}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.btn .spin{animation-duration:2s}}
+  .news input{border:2px solid #8A9490}
+  .news .err,.blog-sub .err{color:var(--clay-deep);flex-basis:100%}
+  .news .form-ok{margin-top:0;border:1px solid var(--line)}
+  .news input[aria-invalid="true"]{border-color:var(--clay-deep);box-shadow:none}
+  .fine-print{margin-top:.6rem;font-size:.9rem;color:var(--muted)}
+  .blog-sub .fine-print{color:#E8EEEC}.blog-sub .fine-print a{color:inherit}
+  .blog-sub .err{color:#FFE1D8}
+
+  /* ---- copy buttons, legal links ---- */
+  .copy{font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid #8A9490;background:var(--white);color:var(--sage-ink);border-radius:999px;padding:.12rem .7rem;cursor:pointer;margin-left:.3rem;vertical-align:middle}
+  .copy:hover{border-color:var(--sage)}
+  .copy.done{background:#E4EFEB;border-color:var(--sage)}
+  .legal-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+  .legal-links a,.linklike{color:var(--muted)}
+  .linklike{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+  .f-grid > div{min-width:0}
+  footer a[href^="mailto"]{white-space:nowrap;font-size:.95rem}
+  @media (max-width:600px){.f-grid{grid-template-columns:1fr}}
+  .credits{margin-top:1rem;font-size:.82rem;color:var(--muted);max-width:60rem}
+  .sr-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---- cookie banner ---- */
+  .cookie{position:fixed;left:1.2rem;bottom:1.2rem;z-index:70;max-width:26rem;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;box-shadow:0 24px 50px -24px rgba(60,70,65,.55);font-size:.98rem}
+  .cookie p b{color:var(--sage-ink)}
+  .cookie .cookie-btns{display:flex;gap:.6rem;margin-top:.9rem;flex-wrap:wrap}
+  .cookie .btn{padding:.55rem 1.1rem;font-size:.98rem;background:var(--white);color:var(--sage-ink);border:2px solid var(--sage)}
+  .cookie .btn:hover{background:var(--sage);color:var(--white)}
+  @media (max-width:600px){.cookie{left:.6rem;right:.6rem;bottom:.6rem;max-width:none;padding:1rem;font-size:.92rem}.cookie .cookie-btns{margin-top:.7rem}body.cookie-open .to-top{bottom:11rem}}
+
+  /* ---- reading progress ---- */
+  .progress{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--clay);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+
+  /* ---- document pages (legal + posts) ---- */
+  .doc-hero{padding:3.6rem 0 1.4rem;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent) right top/min(40rem,70%) min(40rem,100%) no-repeat,var(--cream)}
+  .doc-hero .wrap,.doc .wrap{width:min(46rem,100% - 3rem)}
+  .doc-hero h1{font-size:clamp(2.3rem,5vw,3.3rem);color:var(--clay);line-height:1.1}
+  .doc-hero .meta{margin-top:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+  .doc-hero .crumb{font-weight:700;color:var(--sage);margin-bottom:.5rem}
+  .doc-hero .crumb a{color:var(--sage)}
+  .doc-hero .lede{margin-top:1rem;font-size:1.2rem}
+  .doc{padding:1.4rem 0 5rem;background:var(--cream)}
+  .doc h2{font-size:clamp(1.5rem,3vw,1.9rem);color:var(--sage-ink);margin-top:2.4rem}
+  .doc h3{font-family:var(--serif);font-size:1.25rem;color:var(--sage-ink);margin-top:1.6rem}
+  .doc p,.doc ul,.doc ol{margin-top:.85rem;max-width:68ch}
+  .doc ul,.doc ol{padding-left:1.3rem}
+  .doc li{margin-top:.4rem}
+  .doc a{color:var(--clay)}
+  .doc .box{margin-top:1.4rem;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.4rem}
+  .doc .box p:first-child{margin-top:0}
+  .doc .script{border-left:4px solid var(--sage-light)}
+  .doc .disclaimer{margin-top:2.4rem;font-size:.95rem;color:var(--muted)}
+  .doc .toc{margin-top:1.2rem;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1rem 1.3rem}
+  .doc .toc ul{list-style:none;padding:0;columns:2;gap:2rem}
+  .doc .toc li{margin-top:.3rem;break-inside:avoid}
+  @media (max-width:600px){.doc .toc ul{columns:1}}
+  .post-cta{margin-top:2.6rem;background:var(--sage);color:var(--white);border-radius:20px;padding:1.8rem}
+  .post-cta h2{color:var(--white);margin-top:0}
+  .post-cta p{color:#E8EEEC}
+  .post-cta .btn{margin-top:1rem;background:var(--white);color:var(--clay)}
+  .more{margin-top:2.4rem}
+  .more ul{list-style:none;padding:0;display:grid;gap:.6rem}
+  .more a{font-weight:700}
+
+  /* ---- blog index + search ---- */
+  .search-box{margin-top:1.6rem;display:flex;gap:.6rem;flex-wrap:wrap;max-width:36rem}
+  .search-box input{flex:1;min-width:14rem;border:2px solid #8A9490}
+  .search-box label{position:absolute;left:-999px}
+  .search-count{margin-top:.8rem;color:var(--muted);min-height:1.4em}
+  .results-list{list-style:none;display:grid;gap:.8rem;margin-top:1rem}
+  .results-list li{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+  .results-list span{display:block;font-size:.88rem;font-weight:700;color:var(--sage)}
+  .results-list a{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--clay)}
+  .results-list p{margin-top:.3rem;font-size:1rem;color:var(--muted)}
   .post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-  .post{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column}
+  .post{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.5rem;display:flex;flex-direction:column;text-decoration:none;color:var(--text);transition:border-color .2s,box-shadow .2s,transform .2s}
+  a.post:hover,a.post:focus-visible{border-color:var(--sage-light);box-shadow:0 20px 40px -28px rgba(60,80,75,.6);transform:translateY(-2px)}
   .post .cat{font-weight:700;font-size:.92rem;color:var(--sage)}
   .post h2{font-size:1.4rem;color:var(--clay);margin-top:.4rem;line-height:1.2}
   .post p{margin-top:.6rem;font-size:1.02rem}
-  .post .soon{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--muted)}
+  .post .go{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--sage-ink);display:inline-flex;gap:.3rem;align-items:center}
+  .post time{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+  @media (max-width:900px){.post-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.post-grid{grid-template-columns:1fr}}
   .blog-sub{margin-top:2.4rem;background:var(--sage);color:var(--white);border-radius:20px;padding:2rem;display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .blog-sub h2{color:var(--white);font-size:1.7rem}
   .blog-sub form{margin:0;display:flex;gap:.6rem;flex-wrap:wrap}
   .blog-sub input{min-width:15rem}
   .blog-sub .btn{background:var(--white);color:var(--clay)}
-  @media (max-width:900px){.post-grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:600px){.post-grid{grid-template-columns:1fr}}
+  .blog-sub .form-ok{margin-top:0}
+
+  /* ---- print ---- */
+  @media print{
+    header,.hero video,.vid-toggle,.to-top,.cookie,.progress,.news,.band,.menu-btn,.mnav,form,.svc-strip,.ctrl,.social,.copy,.legal-links button,.skip,.post-cta,.blog-sub,.search-box{display:none!important}
+    body{background:#fff!important;color:#000;font-size:11pt}
+    section{background:#fff!important;padding:1rem 0!important;break-inside:avoid-page}
+    .doc a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#444}
+    .js .reveal{opacity:1!important;transform:none!important}
+    h1,h2,h3{color:#000!important;break-after:avoid}
+  }
+
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog | WayHome Marketing">
+<meta property="og:description" content="Practical ideas on websites, search, Google reviews, AI search and sales for assisted living and memory care communities.">
+<meta property="og:url" content="https://wayhomemarketing.com/blog.html">
+<meta property="og:image" content="https://wayhomemarketing.com/video/dancing-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "WayHome Marketing blog", "url": "https://wayhomemarketing.com/blog.html", "blogPost": [{"@type": "BlogPosting", "headline": "How to earn more Google reviews without breaking the rules", "url": "https://wayhomemarketing.com/blog-google-reviews.html", "datePublished": "2026-12-10"}, {"@type": "BlogPosting", "headline": "Answering every new lead fast: a simple playbook", "url": "https://wayhomemarketing.com/blog-speed-to-lead.html", "datePublished": "2026-12-10"}, {"@type": "BlogPosting", "headline": "How AI assistants decide which communities to mention", "url": "https://wayhomemarketing.com/blog-ai-search.html", "datePublished": "2026-12-10"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -594,7 +717,7 @@
   <div class="wrap">
     <div class="util"><a href="index.html#contact">Contact us</a><a href="index.html#faq">Questions</a></div>
     <div class="bar">
-      <a class="logo" href="index.html"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.185 30.654999999999998H24.264999999999997L29.095 47.525L33.504999999999995 33.14Q32.629999999999995 32.3 30.705 32.05499999999999L30.88 30.654999999999998H38.614999999999995L38.44 32.05499999999999Q36.795 32.125 36.269999999999996 32.93L29.27 54.0H25.735L21.255 38.95L16.389999999999997 54.0H12.854999999999997L6.869999999999996 33.245Q6.379999999999996 32.405 4.769999999999996 32.05499999999999L4.944999999999996 30.654999999999998H14.534999999999997L14.324999999999998 32.05499999999999Q12.889999999999997 32.125 12.119999999999997 32.825L16.214999999999996 47.525Z M41.275000000000006 34.435Q41.275000000000006 33.14 40.80250000000001 32.6675Q40.330000000000005 32.19499999999999 39.105000000000004 32.125L39.21000000000001 30.759999999999998Q39.665000000000006 30.654999999999998 41.10000000000001 30.409999999999997Q44.495000000000005 29.884999999999998 45.61500000000001 29.569999999999997L46.245000000000005 29.919999999999998V38.985Q48.205000000000005 36.78 51.215 36.78Q53.595000000000006 36.78 55.03 38.215Q56.465 39.65 56.465 42.17V51.69Q57.27000000000001 52.355 58.67 52.635L58.565000000000005 54.0H49.675000000000004L49.78000000000001 52.635Q50.830000000000005 52.425 51.495000000000005 51.69V42.485Q51.495000000000005 39.125 49.325 39.125Q47.400000000000006 39.125 46.245000000000005 41.015V51.655Q46.94500000000001 52.25 48.345000000000006 52.6L48.205000000000005 53.965H39.315000000000005L39.455000000000005 52.53Q40.61000000000001 52.285 41.275000000000006 51.655Z" fill="#fff"/></svg><span class="lt"><b>Wayhome</b><small>Senior Services</small></span></a>
+      <a class="logo" href="index.html"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.185 30.654999999999998H24.264999999999997L29.095 47.525L33.504999999999995 33.14Q32.629999999999995 32.3 30.705 32.05499999999999L30.88 30.654999999999998H38.614999999999995L38.44 32.05499999999999Q36.795 32.125 36.269999999999996 32.93L29.27 54.0H25.735L21.255 38.95L16.389999999999997 54.0H12.854999999999997L6.869999999999996 33.245Q6.379999999999996 32.405 4.769999999999996 32.05499999999999L4.944999999999996 30.654999999999998H14.534999999999997L14.324999999999998 32.05499999999999Q12.889999999999997 32.125 12.119999999999997 32.825L16.214999999999996 47.525Z M41.275000000000006 34.435Q41.275000000000006 33.14 40.80250000000001 32.6675Q40.330000000000005 32.19499999999999 39.105000000000004 32.125L39.21000000000001 30.759999999999998Q39.665000000000006 30.654999999999998 41.10000000000001 30.409999999999997Q44.495000000000005 29.884999999999998 45.61500000000001 29.569999999999997L46.245000000000005 29.919999999999998V38.985Q48.205000000000005 36.78 51.215 36.78Q53.595000000000006 36.78 55.03 38.215Q56.465 39.65 56.465 42.17V51.69Q57.27000000000001 52.355 58.67 52.635L58.565000000000005 54.0H49.675000000000004L49.78000000000001 52.635Q50.830000000000005 52.425 51.495000000000005 51.69V42.485Q51.495000000000005 39.125 49.325 39.125Q47.400000000000006 39.125 46.245000000000005 41.015V51.655Q46.94500000000001 52.25 48.345000000000006 52.6L48.205000000000005 53.965H39.315000000000005L39.455000000000005 52.53Q40.61000000000001 52.285 41.275000000000006 51.655Z" fill="#fff"/></svg><span class="lt"><b>WayHome</b><small>Marketing</small></span></a>
       <nav aria-label="Main"><ul>
         <li><a href="index.html#services">Services</a></li>
         <li><a href="index.html#who">Who we serve</a></li>
@@ -603,27 +726,35 @@
         <li><a href="blog.html">Blog</a></li>
       </ul></nav>
       <a class="btn" href="index.html#contact">Book a call</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="m1" d="M3 6h16M3 11h16M3 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
+    <nav class="mnav" id="mnav" aria-label="Mobile" hidden><ul>
+      <li><a href="index.html#services">Services</a></li><li><a href="index.html#who">Who we serve</a></li><li><a href="index.html#results">Results</a></li><li><a href="index.html#calculator">Revenue calculator</a></li><li><a href="blog.html">Blog</a></li><li><a href="index.html#faq">Questions</a></li><li><a href="index.html#contact">Contact us</a></li>
+    </ul></nav>
   </div>
 </header>
 <main id="main">
-  <section class="blog-hero"><div class="wrap">
+<section class="doc-hero"><div class="wrap" style="width:min(72rem,100% - 3rem)">
     <span class="label">Blog</span>
     <h1>Ideas for filling rooms directly</h1>
-    <p>Practical advice on websites, search, Google reviews, AI search and sales for senior living operators.</p>
+    <p class="lede">Practical advice on websites, search, Google reviews, AI search and sales for senior living operators.</p>
+    <form class="search-box" role="search" action="blog.html" method="get"><label for="site-search">Search articles and answers</label><input id="site-search" name="q" type="search" placeholder="Search articles, services and answers" autocomplete="off"><button class="btn" type="submit">Search</button></form>
+    <p class="search-count" id="search-count" aria-live="polite"></p>
   </div></section>
-  <section class="posts"><div class="wrap">
-    <div class="post-grid"><article class="post"><span class="cat">AI search</span><h2>How AI assistants decide which communities to recommend</h2><p>What ChatGPT, Gemini and Google's AI overview look at, and the five fixes that help them describe you accurately.</p><span class="soon">Coming soon</span></article><article class="post"><span class="cat">Referrals</span><h2>Cutting referral fees without losing move-ins</h2><p>How to bring more move-ins in-house while keeping the referral relationships that still make sense.</p><span class="soon">Coming soon</span></article><article class="post"><span class="cat">Sales</span><h2>Answering every new lead within 30 minutes</h2><p>A simple speed-to-lead playbook for calls, web forms and after-hours inquiries.</p><span class="soon">Coming soon</span></article><article class="post"><span class="cat">Google reviews</span><h2>Earning more Google reviews, the right way</h2><p>A steady, rule-following routine for asking families for reviews, and how to reply to the tough ones.</p><span class="soon">Coming soon</span></article><article class="post"><span class="cat">Local SEO</span><h2>A local SEO checklist for small residential homes</h2><p>The listings, pages and profile details that help small homes show up next to big brands.</p><span class="soon">Coming soon</span></article><article class="post"><span class="cat">Websites</span><h2>What families look for before they book a tour</h2><p>The questions your website should answer on the first screen, and the ones it should never make families hunt for.</p><span class="soon">Coming soon</span></article></div>
-    <div class="blog-sub"><h2>Get new posts by email, once a month</h2>
-      <form id="news-form"><label style="position:absolute;left:-999px" for="news-email">Email address</label><input id="news-email" type="email" placeholder="Your email" required autocomplete="email"><button class="btn" type="submit">Subscribe</button></form>
+  <section class="posts" style="padding:1rem 0 5rem;background:var(--cream)"><div class="wrap">
+    <ul class="results-list" id="search-results" hidden></ul>
+    <div id="post-list"><div class="post-grid"><a class="post" href="blog-google-reviews.html"><span class="cat">Google reviews</span><h2>How to earn more Google reviews without breaking the rules</h2><p>A steady, rule-following routine for asking families for Google reviews, replying to every one and staying clear of the FTC and Google rules.</p><time datetime="2026-12-10">December 10, 2026 · 6 min read</time><span class="go">Read article <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="post" href="blog-speed-to-lead.html"><span class="cat">Sales</span><h2>Answering every new lead fast: a simple playbook</h2><p>How to reply to every call, web form and after-hours inquiry quickly, with a first-reply script and a follow-up schedule your team can actually keep.</p><time datetime="2026-12-10">December 10, 2026 · 5 min read</time><span class="go">Read article <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="post" href="blog-ai-search.html"><span class="cat">AI search</span><h2>How AI assistants decide which communities to mention</h2><p>What ChatGPT, Gemini and Google AI Overviews draw on when families ask about senior living, and five fixes that help them describe your community accurately.</p><time datetime="2026-12-10">December 10, 2026 · 5 min read</time><span class="go">Read article <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
+    <div class="blog-sub"><div><h2>Get new posts by email, once a month</h2><p class="fine-print">One email a month. Unsubscribe anytime. <a href="privacy.html">Privacy policy</a></p></div>
+      <div><form id="news-form" class="js-form" data-kind="Newsletter signup" action="mailto:contact@wayhomemarketing.com" method="post" enctype="text/plain" novalidate><label style="position:absolute;left:-999px" for="news-email">Email address</label><input id="news-email" name="email" type="email" placeholder="Your email" required autocomplete="email"><button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span class="b-t">Subscribe</span></button><span class="err" hidden>Please enter a valid email address.</span></form><div class="form-ok" tabindex="-1" hidden></div></div>
     </div>
   </div></section>
+<script type="application/json" id="search-index">[{"t": "How to earn more Google reviews without breaking the rules", "k": "Article", "u": "blog-google-reviews.html", "x": "A steady, rule-following routine for asking families for Google reviews, replying to every one and staying clear of the FTC and Google rules. Families read your Google reviews before they ever call. A steady stream of recent, honest reviews, with a thoughtful reply under each one, tells them your community is real, active and listening. A burst of five-star reviews that all arrived in one week tells them something else. The good news is that earning reviews the right way is simpler than most communities think. Here is the routine we recommend, and the rules that shape it. The rules you have to follow Two sets of rules apply to almost every senior living community. The FTC's review rule Since October 21, 2024, the Federal Trade Commission's Rule on the Use of Consumer Reviews and Testimonials has let the agency seek civil penalties for knowing violations. Among other things, it prohibits:"}, {"t": "Answering every new lead fast: a simple playbook", "k": "Article", "u": "blog-speed-to-lead.html", "x": "How to reply to every call, web form and after-hours inquiry quickly, with a first-reply script and a follow-up schedule your team can actually keep. When a family starts looking for assisted living, they rarely contact just one community. They call, fill out forms and send messages to several at once, often in the evening after work. The community that replies first, with a warm and helpful conversation, is usually the one that books the first tour. Speed doesn't take a bigger team. It takes a clear target, coverage for every channel and a simple script. 1. Find out how fast you are today Before changing anything, test your own response. Call at 7 p.m. on a weekday. Submit your web form on a Saturday morning. Send a message through your Google Business Profile. Write down how long each one takes to get a real reply, and who answers. Most communities are surprised by what they find. 2. S"}, {"t": "How AI assistants decide which communities to mention", "k": "Article", "u": "blog-ai-search.html", "x": "What ChatGPT, Gemini and Google AI Overviews draw on when families ask about senior living, and five fixes that help them describe your community accurately. More families now start their search by asking an AI assistant, such as ChatGPT, Gemini or Google's AI Overviews, questions like \"Which assisted living communities near me have memory care?\" The answer may name a few communities and skip the rest. No one can control or guarantee what an AI assistant says. But you can make sure the information it draws on about your community is clear, consistent and current. What AI assistants draw on These tools build answers from information they can find and trust. For a senior living community, that usually includes your website, your Google Business Profile, directory and listing sites, reviews, and local news or community mentions. When those sources agree, the assistant is more likely to desc"}, {"t": "Do you only work with assisted living?", "k": "Question", "u": "index.html#faq", "x": "We focus on senior living: assisted living, memory care and independent living. That focus means we already know the questions families ask and the rules your marketing has to follow."}, {"t": "Will this replace our referral partners?", "k": "Question", "u": "index.html#faq", "x": "You don't have to drop them overnight. We help your own team generate and convert more inquiries, so referral companies become a backup instead of your main source of move-ins."}, {"t": "How do you handle resident privacy on social media?", "k": "Question", "u": "index.html#faq", "x": "We only post photos of residents who have signed your community's consent form, and we never share health information. We'll work within your existing policies."}, {"t": "Can you handle calls and tours for us?", "k": "Question", "u": "index.html#faq", "x": "Yes. We can place a trained coordinator in your community to answer calls, follow up with families, give tours and manage each family through to move-in. The coordinator is our employee: we hire, train and manage them, and you pay one flat monthly fee. If you'd rather build your own team later, we'll train your staff to take it over."}, {"t": "How do you help us get more Google reviews?", "k": "Question", "u": "index.html#faq", "x": "We set up a steady, simple routine for asking families and residents for reviews, such as a text or card after a positive moment, and help your team reply to every review. We follow Google's rules: we never buy reviews, write fake ones or ask only the families we know are happy."}, {"t": "What is AI search optimization?", "k": "Question", "u": "index.html#faq", "x": "More families now ask tools like ChatGPT, Gemini or Google's AI overview where to find care. AI search optimization makes sure those tools can find accurate information about your community, through clear answers on your website, structured data, consistent listings and recent reviews, so they mention and recommend you correctly."}, {"t": "We're a small home with no website. Is that too small?", "k": "Question", "u": "index.html#faq", "x": "No. Many small residential homes have no site at all, and they're often the ones that gain the most from a simple, clear one."}, {"t": "Website Design", "k": "Service", "u": "index.html#services", "x": "A website built to book tours. Mobile-friendly and easy to read Tour booking built in"}, {"t": "Marketing", "k": "Service", "u": "index.html#services", "x": "A plan built around move-ins, not clicks. Ads where families are searching Every dollar tied to move-ins"}, {"t": "SEO", "k": "Service", "u": "index.html#services", "x": "Rank where families search nearby. Pages for each care level and town Monthly ranking reports"}, {"t": "Google Business Profile", "k": "Service", "u": "index.html#services", "x": "Make your Google listing earn calls. A complete, current listing A reply to every review"}, {"t": "AI Optimization", "k": "Service", "u": "index.html#services", "x": "Be the answer AI assistants give. Monthly checks across AI assistants Fixes when AI gets you wrong"}, {"t": "Social Media Management", "k": "Service", "u": "index.html#services", "x": "Show families real life, every week. A monthly content calendar Posting and replies, with consent"}, {"t": "Lead Handling", "k": "Service", "u": "index.html#services", "x": "Every family gets a fast, warm reply. Fast replies, nights and weekends Every lead tracked in one place"}, {"t": "Sales Training", "k": "Service", "u": "index.html#services", "x": "Turn more inquiries into tours. Call and tour scripts Ongoing coaching"}, {"t": "Sales & Marketing Placement", "k": "Service", "u": "index.html#services", "x": "A trained coordinator in your community. We hire, train and manage them One flat monthly fee"}, {"t": "Analytics", "k": "Service", "u": "index.html#services", "x": "Know exactly what fills your rooms. Tracking from search to move-in Cost per move-in by channel"}, {"t": "Revenue calculator", "k": "Tool", "u": "index.html#calculator", "x": "Estimate the revenue empty rooms cost your community each year: rent, beds, vacancies, days empty."}, {"t": "Free sales and marketing assessment", "k": "Service", "u": "index.html#assessment", "x": "A free review of your website, local search, Google listing, reviews, AI search and lead follow-up."}, {"t": "Privacy policy", "k": "Policy", "u": "privacy.html", "x": "This policy explains what information WayHome Marketing (\"we\", \"us\") collects when you visit wayhomemarketing.com or contact us, how we use it, and the choices you have. We're a marketing company for senior living communities, based in North Carolina. Information you give us When you request a free assessment, subscribe to our newsletter or email us, we receive the details you choose to share. On our assessment form that's your name, email address, community name, number of communities, what you'd like us to look at first, your message, and a record that you agreed to be contacted. Please don't send us health or personal information about residents through this website. Information collected automatically This website doesn't use advertising cookies, tracking pixels or third-party analytics. Fonts, images and videos are served from this website, so loading a page doesn't send your inform"}, {"t": "Cookie policy", "k": "Policy", "u": "cookies.html", "x": "This page explains the small amount of browser storage this website uses, and how to change your choice. The short version We don't use advertising cookies or tracking pixels. We don't currently run any analytics tools. The two items below are stored only in your own browser, and neither is shared with other companies. What we store Your cookie choice (essential) Name: wh-consent . Type: local storage. Remembers whether you chose \"Allow analytics\" or \"Essential only\", so we don't ask on every page. It stays until you clear your browser's storage. Campaign tags (essential to replying accurately) Name: wh-utm . Type: session storage. Only created if you arrived through a link with campaign tags, such as an email or ad link with utm_source in the address. It notes which campaign and page brought you here, is deleted when you close the tab, and is sent to us only if you submit one of our for"}, {"t": "Terms of use", "k": "Policy", "u": "terms.html", "x": "These terms apply to your use of wayhomemarketing.com (the \"site\"), operated by WayHome Marketing (\"we\", \"us\"), a company based in North Carolina. By using the site, you agree to them. If you don't agree, please don't use the site. Information only, not professional advice Articles, guides, examples and answers on this site are general information about marketing. They aren't legal, financial, medical, licensing or care advice, and rules vary by state. Talk with a qualified professional about your situation. No guaranteed results Examples, sample reports, sample dashboards, example messages and the revenue calculator on this site are illustrations, not results from real clients. Calculator figures are estimates based only on the numbers you enter. Marketing results depend on many things outside our control, so we don't promise any specific rankings, AI mentions, reviews, inquiries, tours"}, {"t": "Accessibility statement", "k": "Policy", "u": "accessibility.html", "x": "We want everyone to be able to use this website, including people who use screen readers, keyboard navigation, magnification or other assistive technology. Our goal We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA, and we review the site as we add new pages. What we've done Every page works with a keyboard alone, with a visible focus outline and a \"Skip to content\" link Headings are in order, and the page language is set Images have text descriptions, and purely decorative images are hidden from screen readers Text and buttons meet color-contrast guidelines Every form field has a label, and errors are explained in words, not color alone Background videos have no sound, can be paused, and don't play if your device is set to reduce motion Animations are turned off when your device asks for reduced motion Pages can be zoomed to 200% and read on small screens wi"}]</script>
 </main>
 <footer>
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <a class="logo" href="index.html"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.185 30.654999999999998H24.264999999999997L29.095 47.525L33.504999999999995 33.14Q32.629999999999995 32.3 30.705 32.05499999999999L30.88 30.654999999999998H38.614999999999995L38.44 32.05499999999999Q36.795 32.125 36.269999999999996 32.93L29.27 54.0H25.735L21.255 38.95L16.389999999999997 54.0H12.854999999999997L6.869999999999996 33.245Q6.379999999999996 32.405 4.769999999999996 32.05499999999999L4.944999999999996 30.654999999999998H14.534999999999997L14.324999999999998 32.05499999999999Q12.889999999999997 32.125 12.119999999999997 32.825L16.214999999999996 47.525Z M41.275000000000006 34.435Q41.275000000000006 33.14 40.80250000000001 32.6675Q40.330000000000005 32.19499999999999 39.105000000000004 32.125L39.21000000000001 30.759999999999998Q39.665000000000006 30.654999999999998 41.10000000000001 30.409999999999997Q44.495000000000005 29.884999999999998 45.61500000000001 29.569999999999997L46.245000000000005 29.919999999999998V38.985Q48.205000000000005 36.78 51.215 36.78Q53.595000000000006 36.78 55.03 38.215Q56.465 39.65 56.465 42.17V51.69Q57.27000000000001 52.355 58.67 52.635L58.565000000000005 54.0H49.675000000000004L49.78000000000001 52.635Q50.830000000000005 52.425 51.495000000000005 51.69V42.485Q51.495000000000005 39.125 49.325 39.125Q47.400000000000006 39.125 46.245000000000005 41.015V51.655Q46.94500000000001 52.25 48.345000000000006 52.6L48.205000000000005 53.965H39.315000000000005L39.455000000000005 52.53Q40.61000000000001 52.285 41.275000000000006 51.655Z" fill="#fff"/></svg><span class="lt"><b>Wayhome</b><small>Senior Services</small></span></a>
+        <a class="logo" href="index.html"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.185 30.654999999999998H24.264999999999997L29.095 47.525L33.504999999999995 33.14Q32.629999999999995 32.3 30.705 32.05499999999999L30.88 30.654999999999998H38.614999999999995L38.44 32.05499999999999Q36.795 32.125 36.269999999999996 32.93L29.27 54.0H25.735L21.255 38.95L16.389999999999997 54.0H12.854999999999997L6.869999999999996 33.245Q6.379999999999996 32.405 4.769999999999996 32.05499999999999L4.944999999999996 30.654999999999998H14.534999999999997L14.324999999999998 32.05499999999999Q12.889999999999997 32.125 12.119999999999997 32.825L16.214999999999996 47.525Z M41.275000000000006 34.435Q41.275000000000006 33.14 40.80250000000001 32.6675Q40.330000000000005 32.19499999999999 39.105000000000004 32.125L39.21000000000001 30.759999999999998Q39.665000000000006 30.654999999999998 41.10000000000001 30.409999999999997Q44.495000000000005 29.884999999999998 45.61500000000001 29.569999999999997L46.245000000000005 29.919999999999998V38.985Q48.205000000000005 36.78 51.215 36.78Q53.595000000000006 36.78 55.03 38.215Q56.465 39.65 56.465 42.17V51.69Q57.27000000000001 52.355 58.67 52.635L58.565000000000005 54.0H49.675000000000004L49.78000000000001 52.635Q50.830000000000005 52.425 51.495000000000005 51.69V42.485Q51.495000000000005 39.125 49.325 39.125Q47.400000000000006 39.125 46.245000000000005 41.015V51.655Q46.94500000000001 52.25 48.345000000000006 52.6L48.205000000000005 53.965H39.315000000000005L39.455000000000005 52.53Q40.61000000000001 52.285 41.275000000000006 51.655Z" fill="#fff"/></svg><span class="lt"><b>WayHome</b><small>Marketing</small></span></a>
         <p style="margin-top:.6rem;color:var(--muted)">Helping families find their way home to you.</p>
         <div class="social">
           <a href="index.html#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a>
@@ -633,20 +764,21 @@
       </div>
       <div><h3>Services</h3><ul><li><a href="index.html#services">Website Design</a></li><li><a href="index.html#services">Marketing</a></li><li><a href="index.html#services">SEO</a></li><li><a href="index.html#services">Google Business Profile</a></li><li><a href="index.html#services">AI Optimization</a></li><li><a href="index.html#services">Social Media Management</a></li><li><a href="index.html#services">Lead Handling</a></li><li><a href="index.html#services">Sales Training</a></li><li><a href="index.html#services">Sales & Marketing Placement</a></li><li><a href="index.html#services">Analytics</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="index.html#assessment">Free assessment</a></li><li><a href="index.html#solve">What we fix</a></li><li><a href="index.html#results">Results</a></li><li><a href="index.html#calculator">Revenue calculator</a></li><li><a href="blog.html">Blog</a></li><li><a href="index.html#guides">Guides</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="index.html#contact">Book a call</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="index.html#contact">Book a call</a></li><li><a href="mailto:contact@wayhomemarketing.com">contact@wayhomemarketing.com</a> <button class="copy" type="button" data-copy="contact@wayhomemarketing.com" aria-label="Copy email address">Copy</button></li><li>Based in North Carolina</li></ul></div>
       <div><h3>Who we serve</h3><ul><li><a href="index.html#who">Assisted living</a></li><li><a href="index.html#who">Memory care</a></li><li><a href="index.html#who">Independent living</a></li><li><a href="index.html#who">Small residential homes</a></li></ul></div>
     </div>
     <div class="legal">
-      <span>© 2026 Wayhome Senior Services. All rights reserved. <a href="privacy.html">Privacy policy</a></span>
-      <span>Photos: Unsplash (Age Cymru, Abi Howard, Fanny Renaud, Manny Becerra, Mobio Marketing, Richard Sagredo, Vlad Sargu).</span>
+      <span>© 2026 WayHome Marketing. All rights reserved.</span>
+      <nav class="legal-links" aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="cookies.html">Cookie policy</a><a href="accessibility.html">Accessibility</a><button class="linklike" type="button" data-cookie-settings>Cookie settings</button></nav>
     </div>
+    <p class="credits">Photos and videos are licensed stock images of models, not our clients or their residents. Photos: Unsplash (Age Cymru, Abi Howard, Fanny Renaud, Manny Becerra, Mobio Marketing, Richard Sagredo, Vlad Sargu). Videos: Pexels. Product names such as Google, ChatGPT, Gemini and A Place for Mom belong to their owners and are used only to describe or compare services; no endorsement is implied.</p>
   </div>
 </footer>
-<script>
-  document.getElementById('news-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    window.location.href = 'mailto:hello@example.com?subject=' + encodeURIComponent('Newsletter signup') + '&body=' + encodeURIComponent('Please add ' + document.getElementById('news-email').value + ' to the monthly newsletter.');
-  });
-</script>
+<button class="to-top" id="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="cookie" id="cookie" role="region" aria-label="Cookie choices" hidden>
+  <p><b>Your privacy choices.</b> We use only essential storage and never advertising cookies. May we also use privacy-friendly analytics to learn which pages help? <a href="cookies.html">Cookie policy</a></p>
+  <div class="cookie-btns"><button class="btn" type="button" data-consent="all">Allow analytics</button><button class="btn" type="button" data-consent="essential">Essential only</button></div>
+</div>
+<script src="js/site.js"></script>
 </body>
 </html>
