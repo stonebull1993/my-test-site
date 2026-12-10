@@ -49,7 +49,7 @@
   // Touch screens have no hover: tapping a service card flips it.
   if (matchMedia('(hover: none)').matches) {
     document.querySelectorAll('.svc-card').forEach(function (c) {
-      c.querySelector('.hint-t').textContent = "Tap to see what's included";
+      c.querySelector('.hint-t').textContent = "Tap for details";
       c.addEventListener('click', function (e) { if (e.target.closest('a')) return; c.classList.toggle('flipped'); });
     });
   }
