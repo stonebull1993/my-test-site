@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' mailto: https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; media-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' mailto: https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>How to earn more Google reviews without breaking the rules | WayHome Marketing</title>
 <meta name="description" content="A steady, rule-following routine for asking families for Google reviews, replying to every one and staying clear of the FTC and Google rules.">
@@ -314,7 +314,7 @@
   .field .hint{display:block;font-weight:400;font-size:.95rem;color:var(--muted);margin-top:.15rem}
   .field .row2{display:grid;grid-template-columns:1fr 8.5rem;gap:1rem;align-items:center;margin-top:.6rem}
   .field input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.55rem .7rem;font:inherit;font-size:1.05rem;color:var(--text);background:var(--white)}
-  .field input[type=number]:focus{outline:none;border-color:var(--sage)}
+  .field input[type=number]:focus{border-color:var(--sage)}
   .money{position:relative} .money span{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:var(--muted)} .money input{padding-left:1.4rem !important}
   input[type=range]{width:100%;accent-color:var(--clay);height:1.6rem}
   .calc-out{position:sticky;top:7rem;background:var(--sage);color:var(--white);border-radius:20px;padding:2rem;overflow:hidden;isolation:isolate}
@@ -388,7 +388,7 @@
   form{margin-top:1.6rem;display:grid;gap:.9rem}
   label{font-weight:700;font-size:.98rem;display:grid;gap:.3rem}
   input,select,textarea{font:inherit;font-size:1.03rem;padding:.7rem .9rem;border-radius:10px;border:2px solid #8A9490;background:var(--white);color:var(--text)}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--clay-light)}
+  input:focus,select:focus,textarea:focus{border-color:var(--clay-light)}
   textarea{min-height:5.5rem;resize:vertical}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
   .note{font-size:.92rem;color:#E1E9E7}
@@ -805,6 +805,16 @@
     h1,h2,h3{color:#000!important;break-after:avoid}
   }
 
+
+  /* Compliance F-05: visible keyboard focus on form fields (WCAG 2.4.7, 1.4.11) */
+  input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--clay-deep);outline-offset:2px}
+  .contact :focus-visible,.blog-sub :focus-visible,.calc-out :focus-visible,.post-cta :focus-visible,.svc-strip :focus-visible,.solve-item.cta:focus-visible,.assess-card.full :focus-visible,.back :focus-visible,a.g-tile:focus-visible,.g-tile.feature :focus-visible{outline-color:#FFFFFF}
+  /* Compliance F-04: pause/play control for the phone video */
+  .phone-toggle{position:static;grid-column:1/-1;justify-self:start;margin-top:.9rem;width:2.75rem;height:2.75rem;border-color:var(--sage);background:var(--sage-deep);color:#fff}
+  .phone-toggle:hover{background:var(--sage-ink)}
+  .phone-toggle[hidden]{display:none}
+  /* Compliance F-09: label contrast on the dark "system" section */
+  .system .label{color:#E8EEEC}
 </style>
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to earn more Google reviews without breaking the rules | WayHome Marketing">
@@ -860,7 +870,7 @@
 
 <h2>A simple routine that works</h2>
 <ol>
-  <li><strong>Ask everyone, at natural moments.</strong> Good times include a few weeks after move-in, after a family event or celebration, and after a care conference that went well. Ask every family at those moments, not just the ones who seem happiest.</li>
+  <li><strong>Ask everyone, at natural moments.</strong> Good times include 30 days after move-in, after a family event or celebration, and after a routine care conference. Ask every family at those moments, not just the ones who seem happiest.</li>
   <li><strong>Ask in person, without pressure.</strong> A short, sincere request from someone the family knows works better than any automated message. Then send a text or email with a direct link to your Google review form so they can write it later, on their own time. Google's policies say not to pressure people to review while they're on your premises. Only text families who have agreed to receive texts from you.</li>
   <li><strong>Make it easy.</strong> Put the link on a small card or a QR code at the front desk. Don't tell people what to write or how many stars to give.</li>
   <li><strong>Spread it out.</strong> A few new reviews every month looks, and is, more trustworthy than a sudden rush.</li>
@@ -889,11 +899,6 @@
       <div>
         <a class="logo" href="index.html"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#4A6A65"/><path d="M8 23 L32 14.5 L56 23" fill="none" stroke="#BE7A6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.2265 32.657H23.7785L27.7805 46.635L31.4345 34.715999999999994Q30.7095 34.019999999999996 29.1145 33.817L29.2595 32.657H35.6685L35.5235 33.817Q34.1605 33.875 33.7255 34.542L27.9255 52.0H24.9965L21.2845 39.53L17.2535 52.0H14.3245L9.365499999999999 34.803Q8.959499999999998 34.107 7.625499999999999 33.817L7.770499999999999 32.657H15.7165L15.5425 33.817Q14.3535 33.875 13.715499999999999 34.455L17.1085 46.635Z M42.396499999999996 41.183H49.0375V34.715999999999994Q48.283500000000004 34.078 47.0365 33.846000000000004L47.1815 32.657H55.2435L55.069500000000005 33.788Q53.938500000000005 34.135999999999996 53.3005 34.715999999999994V49.941Q53.9675 50.55 55.4755 50.869L55.2725 52.0H47.2685L47.3845 50.811Q48.341499999999996 50.637 49.0375 49.941V43.01H42.396499999999996V49.941Q43.0635 50.55 44.5715 50.869L44.3685 52.0H36.3645L36.4805 50.811Q37.4375 50.637 38.1335 49.941V34.715999999999994Q37.524499999999996 34.194 36.3645 33.788L36.4805 32.657H44.5715L44.3975 33.846000000000004Q43.1505 34.078 42.396499999999996 34.715999999999994Z" fill="#fff"/></svg><span class="lt"><b>WayHome</b><small>Marketing</small></span></a>
         <p style="margin-top:.6rem;color:var(--muted)">Helping families find their way home to you.</p>
-        <div class="social">
-          <a href="index.html#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a>
-          <a href="index.html#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
-          <a href="index.html#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm5 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.4c0-1.4 0-3.1-2-3.1s-2.2 1.5-2.2 3V21H11z"/></svg></a>
-        </div>
       </div>
       <div><h3>Services</h3><ul><li><a href="index.html#services">Website Design</a></li><li><a href="index.html#services">Marketing</a></li><li><a href="index.html#services">SEO</a></li><li><a href="index.html#services">Google Business Profile</a></li><li><a href="index.html#services">AI Optimization</a></li><li><a href="index.html#services">Social Media Management</a></li><li><a href="index.html#services">Lead Handling</a></li><li><a href="index.html#services">Sales Training</a></li><li><a href="index.html#services">Sales & Marketing Placement</a></li><li><a href="index.html#services">Analytics</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="index.html#assessment">Free assessment</a></li><li><a href="index.html#solve">What we fix</a></li><li><a href="index.html#results">Results</a></li><li><a href="index.html#calculator">Revenue calculator</a></li><li><a href="blog.html">Blog</a></li><li><a href="index.html#guides">Guides</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
@@ -904,7 +909,7 @@
       <span>© 2026 WayHome Marketing. All rights reserved.</span>
       <nav class="legal-links" aria-label="Legal"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="cookies.html">Cookie policy</a><a href="accessibility.html">Accessibility</a><button class="linklike" type="button" data-cookie-settings>Cookie settings</button></nav>
     </div>
-    <p class="credits">Photos and videos are licensed stock images of models, not our clients or their residents. Photos: Unsplash (Age Cymru, Abi Howard, Fanny Renaud, Manny Becerra, Mobio Marketing, Richard Sagredo, Vlad Sargu). Videos: Pexels. Product names such as Google, ChatGPT, Gemini and A Place for Mom belong to their owners and are used only to describe or compare services; no endorsement is implied.</p>
+    <p class="credits">Stock photos and videos are illustrative and do not depict WayHome clients or their residents. Photos: Unsplash (Age Cymru, Abi Howard, Fanny Renaud, Manny Becerra, Mobio Marketing, Richard Sagredo, Vlad Sargu). Videos: Pexels. Product names such as Google, ChatGPT, Gemini and A Place for Mom belong to their owners and are used only to describe or compare services; no endorsement is implied.</p>
   </div>
 </footer>
 <button class="to-top" id="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
