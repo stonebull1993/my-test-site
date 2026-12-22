@@ -77,20 +77,72 @@
   });
 
   // Campaign tags (utm_*) from the link that brought the visitor here.
-  // Kept in this browser tab only, and sent to us only if the visitor submits a form.
+  // Optional (analytics): saved in this browser tab only if the visitor allows analytics,
+  // and sent to us only if the visitor then submits a form.
   var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
   var params = new URLSearchParams(location.search), utm = {}, anyUtm = false;
   KEYS.forEach(function (k) { var v = params.get(k); if (v) { utm[k] = v.slice(0, 100); anyUtm = true; } });
-  if (anyUtm) { utm.landing_page = location.pathname; set(ss, 'wh-utm', JSON.stringify(utm)); }
-  function getUtm() { try { return JSON.parse(get(ss, 'wh-utm') || '{}'); } catch (e) { return {}; } }
+  if (anyUtm) utm.landing_page = location.pathname;
+  function analyticsAllowed() { return !!(window.whConsent && window.whConsent.analytics); }
+  function syncUtm() {
+    if (!analyticsAllowed()) { try { if (ss) ss.removeItem('wh-utm'); } catch (e) {} return; }
+    if (anyUtm) set(ss, 'wh-utm', JSON.stringify(utm));
+  }
+  function getUtm() { if (!analyticsAllowed()) return {}; try { return JSON.parse(get(ss, 'wh-utm') || '{}'); } catch (e) { return {}; } }
 
-  // Cookie choices. No analytics is installed today; anything added later must wait for whConsent.analytics.
+  // Google Analytics 4 (optional analytics). Loads only after the visitor allows analytics
+  // AND a measurement ID is set. While GA4_MEASUREMENT_ID is empty, nothing is requested from Google.
+  const GA4_MEASUREMENT_ID = 'G-K1RDPCMR7M';
+  var ga4Loaded = false;
+  function ga4Cookies() {
+    return document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+      .filter(function (n) { return n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid'; });
+  }
+  function clearGA4Cookies() {
+    var host = location.hostname, parts = host.split('.'), domains = ['', host, '.' + host];
+    if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+    ga4Cookies().forEach(function (n) {
+      domains.forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+    });
+  }
+  function syncGA4() {
+    var id = GA4_MEASUREMENT_ID;
+    if (!analyticsAllowed() || !id) {
+      // Analytics withdrawn or not allowed: switch GA4 off for this page, deny consent, clear its cookies.
+      var wasLoaded = ga4Loaded;
+      if (id) window['ga-disable-' + id] = true;
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      }
+      if (wasLoaded) clearGA4Cookies();
+      try { if (ss) ss.removeItem('wh-utm'); } catch (e) {}
+      // If gtag.js is already running on this page, reload so it is fully unloaded and cannot send more events.
+      if (wasLoaded) { ga4Loaded = false; window.location.reload(); }
+      return;
+    }
+    if (!/^G-[A-Z0-9]+$/.test(id)) return;
+    window['ga-disable-' + id] = false;
+    if (ga4Loaded) return;
+    ga4Loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    var t = document.createElement('script');
+    t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(t);
+  }
+
+  // Cookie choices. Analytics (Google Analytics 4 and campaign tags) runs only when whConsent.analytics is true.
   var banner = document.getElementById('cookie');
   var gpc = navigator.globalPrivacyControl === true;
   window.whConsent = { analytics: false, choice: null };
   function apply(choice) {
     window.whConsent.choice = choice;
     window.whConsent.analytics = choice === 'all' && !gpc;
+    syncUtm();          // F-07: campaign tags follow the analytics choice
+    syncGA4();          // GA4 loads only after analytics consent
     try { document.dispatchEvent(new CustomEvent('wh:consent', { detail: window.whConsent })); } catch (e) {}
   }
   function showBanner(focus) {
@@ -101,7 +153,7 @@
   var saved = get(ls, 'wh-consent');
   if (saved) apply(saved);
   else if (gpc) apply('essential');   // Global Privacy Control means "no" without asking
-  else showBanner(false);
+  else { syncUtm(); showBanner(false); }   // no choice yet: no analytics, so no campaign tags saved
   if (banner) banner.addEventListener('click', function (e) {
     var b = e.target.closest('[data-consent]'); if (!b) return;
     var c = b.getAttribute('data-consent'); set(ls, 'wh-consent', c); apply(c); hideBanner();

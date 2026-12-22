@@ -15,10 +15,38 @@
       }, { threshold: 0.25 });
       els.forEach(function (e) { io.observe(e); });
     }
-    // phone video plays only while visible
-    var pv = document.querySelector('.phone-vid');
-    if (pv && !reduce && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = pv.play(); if (p) p.catch(function () {}); } else pv.pause(); }); }, { threshold: 0.3 }).observe(pv);
+    // phone video plays only while visible; a pause/play button (F-04) lets visitors stop it
+    var pv = document.querySelector('.phone-vid'), pt = document.getElementById('phone-toggle');
+    var saver = navigator.connection && navigator.connection.saveData;
+    var PAUSE_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
+    var PLAY_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
+    if (pv) {
+      var userPaused = false, visible = false;
+      function paint() {
+        if (!pt) return;
+        var stopped = userPaused;   // "paused" state of the control = visitor chose to stop it
+        pt.innerHTML = stopped ? PLAY_ICON : PAUSE_ICON;
+        pt.setAttribute('aria-pressed', stopped ? 'true' : 'false');
+        pt.setAttribute('aria-label', stopped ? 'Play phone video' : 'Pause phone video');
+      }
+      if (!reduce && !saver) {
+        if (pt) {
+          pt.hidden = false;
+          pt.addEventListener('click', function () {
+            if (userPaused) { userPaused = false; if (visible) { var p = pv.play(); if (p) p.catch(function () {}); } }
+            else { userPaused = true; pv.pause(); }
+            paint();
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { es.forEach(function (e) {
+            visible = e.isIntersecting;
+            if (e.isIntersecting) { if (!userPaused) { var p = pv.play(); if (p) p.catch(function () {}); } } else pv.pause();
+          }); }, { threshold: 0.3 }).observe(pv);
+        } else { visible = true; var p0 = pv.play(); if (p0) p0.catch(function () {}); }
+      }
+      // With reduced motion or data saver the video never auto-plays, so the button stays hidden (same as #hero-toggle).
+      paint();
     }
   })();
 
