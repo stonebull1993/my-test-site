@@ -108,7 +108,16 @@
   function syncGA4() {
     var id = GA4_MEASUREMENT_ID;
     if (!analyticsAllowed() || !id) {
-      if (ga4Loaded) { window['ga-disable-' + id] = true; clearGA4Cookies(); }
+      // Analytics withdrawn or not allowed: switch GA4 off for this page, deny consent, clear its cookies.
+      var wasLoaded = ga4Loaded;
+      if (id) window['ga-disable-' + id] = true;
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      }
+      if (wasLoaded) clearGA4Cookies();
+      try { if (ss) ss.removeItem('wh-utm'); } catch (e) {}
+      // If gtag.js is already running on this page, reload so it is fully unloaded and cannot send more events.
+      if (wasLoaded) { ga4Loaded = false; window.location.reload(); }
       return;
     }
     if (!/^G-[A-Z0-9]+$/.test(id)) return;
