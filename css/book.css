@@ -1,0 +1,50 @@
+/* WayHome Marketing: slide-in "Book a free assessment" card (desktop and tablet only). */
+.wh-book{
+  position:fixed;right:1.2rem;bottom:5.2rem;z-index:65;
+  width:min(21.5rem,calc(100vw - 2.4rem));
+  background:var(--white);color:var(--text);
+  border:1px solid var(--line);border-top:4px solid var(--sage);
+  border-radius:18px;padding:1.15rem 1.2rem 1.2rem;
+  box-shadow:0 24px 50px -24px rgba(60,70,65,.55);
+  font-family:var(--sans);font-size:1rem;line-height:1.5;
+  opacity:0;visibility:hidden;transform:translateX(calc(100% + 2rem));pointer-events:none;
+  transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;
+}
+.wh-book.is-visible{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .35s ease,transform .35s ease,visibility 0s}
+.wh-book-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem}
+.wh-book-title{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.15;color:var(--sage-ink);margin:0}
+.wh-book-close{
+  flex:none;width:2.25rem;height:2.25rem;margin:-.35rem -.4rem 0 0;
+  border:0;border-radius:50%;background:transparent;color:var(--sage-ink);
+  font:inherit;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.wh-book-close:hover{background:var(--cream-deep);color:var(--clay-deep)}
+.wh-book-text{margin:.45rem 0 .8rem;color:var(--text);font-size:.98rem}
+.wh-book-days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.wh-book-day{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:3rem;padding:.35rem .4rem;border:1.5px solid var(--sage);border-radius:12px;
+  background:var(--cream);color:var(--sage-ink);text-decoration:none;font-weight:700;line-height:1.2;
+}
+.wh-book-day .d-wd{font-size:.85rem;font-weight:700;color:var(--sage-deep)}
+.wh-book-day .d-md{font-size:1.02rem}
+.wh-book-day:hover{background:var(--sage);border-color:var(--sage);color:var(--white)}
+.wh-book-day:hover .d-wd{color:var(--white)}
+.wh-book-cta{
+  display:flex;align-items:center;justify-content:center;margin-top:.8rem;
+  padding:.6rem 1.1rem;border-radius:999px;background:var(--clay);color:var(--white);
+  font-weight:700;text-decoration:none;
+}
+.wh-book-cta:hover{background:var(--clay-deep)}
+.wh-book-note{margin:.55rem 0 0;font-size:.88rem;color:var(--muted);text-align:center}
+.wh-book :focus-visible{outline:3px solid var(--clay-deep);outline-offset:2px}
+.wh-book-day:hover:focus-visible{outline-color:var(--clay-deep)}
+
+@media (prefers-reduced-motion:reduce){
+  .wh-book,.wh-book.is-visible{transition:none}
+}
+/* Phones: never show the card. */
+@media (max-width:767px){
+  .wh-book{display:none !important}
+}
+@media print{.wh-book{display:none !important}}
