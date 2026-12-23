@@ -1,0 +1,44 @@
+/* WayHome Marketing: "Book a free assessment" card (bottom right). */
+.book{position:fixed;right:1.2rem;bottom:5.2rem;z-index:65;width:min(21.5rem,calc(100vw - 2.4rem));
+  background:#2F4642;color:#F7F4EE;border-radius:20px;padding:1.25rem 1.25rem 1.2rem;
+  box-shadow:0 28px 60px -24px rgba(30,45,42,.65),0 0 0 1px rgba(255,255,255,.06) inset;
+  font-family:var(--sans, Carlito, Calibri, Arial, sans-serif);
+  transform:translateY(16px);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.book.show{transform:none;opacity:1}
+.book[hidden]{display:none!important}
+.book-close{position:absolute;top:.7rem;right:.7rem;width:2rem;height:2rem;border-radius:50%;border:0;
+  background:transparent;color:#C9D6D2;cursor:pointer;display:grid;place-items:center}
+.book-close:hover{background:rgba(255,255,255,.08);color:#fff}
+.book-who{display:flex;gap:.8rem;align-items:center;padding-right:2rem}
+.book-av{position:relative;flex:none;width:3.1rem;height:3.1rem;border-radius:50%;overflow:hidden;background:#F7F4EE;display:grid;place-items:center}
+.book-av img,.book-av svg{width:100%;height:100%;object-fit:cover;display:block}
+.book-dot{position:absolute;right:.05rem;top:.1rem;width:.72rem;height:.72rem;border-radius:50%;background:#6FCF8E;box-shadow:0 0 0 2px #2F4642}
+.book-who b{display:block;font-size:1.08rem;line-height:1.2}
+.book-who span{display:block;font-size:.92rem;color:#BFCDC9}
+.book h2{font-family:var(--serif, Caladea, Georgia, serif);font-size:1.32rem;line-height:1.2;color:#fff;margin:1rem 0 0}
+.book p{margin:.45rem 0 0;font-size:.98rem;line-height:1.45;color:#D7E1DE}
+.book-days{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-top:1rem}
+.book-day{font:inherit;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#F7F4EE;
+  border-radius:12px;padding:.5rem 0 .45rem;cursor:pointer;display:grid;justify-items:center;gap:.1rem;transition:border-color .15s,background .15s}
+.book-day span{font-size:.82rem;color:#BFCDC9}
+.book-day b{font-size:1.25rem;line-height:1}
+.book-day:hover{border-color:rgba(255,255,255,.4)}
+.book-day[aria-pressed="true"]{border-color:#F7F4EE;background:rgba(255,255,255,.1)}
+.book-day[aria-pressed="true"] span{color:#F7F4EE}
+.book-go{display:block;width:100%;margin-top:1rem;border:0;border-radius:12px;padding:.8rem 1rem;cursor:pointer;
+  font:inherit;font-weight:700;font-size:1rem;background:#F7F4EE;color:#7E4539;transition:background .15s}
+.book-go:hover{background:#fff}
+.book-note{margin-top:.6rem!important;font-size:.8rem!important;color:#AFC0BB!important;text-align:center}
+.book :focus-visible{outline:3px solid #E8B4A6;outline-offset:2px}
+body.cookie-open .book{display:none}
+
+/* scheduler pop-up (used once a booking link is connected) */
+.book-modal{position:fixed;inset:0;z-index:90;background:rgba(25,35,33,.55);display:grid;place-items:center;padding:1rem}
+.book-modal[hidden]{display:none!important}
+.book-panel{position:relative;width:min(46rem,100%);height:min(46rem,calc(100vh - 2rem));background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.book-panel iframe{width:100%;height:100%;border:0}
+.book-panel .book-close{background:#fff;color:#2F4642;top:.6rem;right:.6rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+@media (max-width:700px){.book{display:none!important}}
+@media (prefers-reduced-motion:reduce){.book{transition:none}}
+@media print{.book,.book-modal{display:none!important}}
