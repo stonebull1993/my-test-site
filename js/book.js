@@ -6,9 +6,10 @@
   // ---- settings -----------------------------------------------------------
   var NAME = 'Logan Palmer';
   var TITLE = 'Business Consultant';
-  var PHOTO = '';            // optional, e.g. 'images/logan.jpg'. Empty shows the WH logo.
-  // Paste your free HubSpot Meetings link here (for example https://meetings-na2.hubspot.com/logan-palmer).
-  // When it's set, the button opens your real calendar in a pop-up on the site.
+  // Paste a booking link here. Either works:
+  //  - Microsoft Bookings ("Bookings with me") link from Outlook: opens in a new tab and books straight into Outlook
+  //  - HubSpot Meetings link (for example https://meetings-na2.hubspot.com/logan-palmer): opens in a pop-up on the site
+  // When it's set, the button opens your real calendar.
   // While it's empty, the button takes visitors to the contact form with their chosen day filled in.
   var MEETINGS_URL = '';
   var SHOW_AFTER_SECONDS = 15;   // or when the visitor scrolls 35% of the page, whichever comes first
@@ -42,11 +43,9 @@
   var close = el('button', 'book-close'); close.type = 'button'; close.setAttribute('aria-label', 'Close');
   close.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-  var who = el('div', 'book-who'), av = el('div', 'book-av'), img = el('img');
-  img.src = PHOTO || 'logo/wayhome-icon.svg'; img.alt = ''; img.width = 50; img.height = 50;
-  av.appendChild(img); av.appendChild(el('span', 'book-dot'));
+  var who = el('div', 'book-who');
   var txt = el('div'); txt.appendChild(el('b', '', NAME)); txt.appendChild(el('span', '', TITLE));
-  who.appendChild(av); who.appendChild(txt);
+  who.appendChild(txt);
 
   var h = el('h2', '', 'Your free sales and marketing assessment');
   var p = el('p', '', 'Pick a day for a 20-minute call. We\u2019ll show you where families drop off between their first search and a tour, and how to fix it.');
@@ -92,7 +91,12 @@
   });
 
   go.addEventListener('click', function () {
-    if (MEETINGS_URL) { openCalendar(); return; }
+    if (MEETINGS_URL) {
+      // HubSpot allows its calendar inside a pop-up; other booking pages (like Microsoft Bookings) open in a new tab
+      if (/hubspot\.com/.test(MEETINGS_URL)) openCalendar();
+      else window.open(MEETINGS_URL, '_blank', 'noopener');
+      return;
+    }
     var msg = 'I\u2019d like to book my free sales and marketing assessment call. Preferred day: ' +
               chosen.toLocaleDateString('en-US', LONG) + '.';
     location.href = 'index.html?message=' + encodeURIComponent(msg) + '#contact';
