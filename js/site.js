@@ -199,8 +199,7 @@
       if (showEmail) {
         var p = el('p', '', 'Email app didn’t open? Write to us at ');
         var a = el('a', '', EMAIL); a.href = 'mailto:' + EMAIL; p.appendChild(a);
-        var c = el('button', 'copy', 'Copy'); c.type = 'button'; c.setAttribute('data-copy', EMAIL); c.setAttribute('aria-label', 'Copy email address');
-        p.appendChild(c); ok.appendChild(p);
+        p.appendChild(document.createTextNode('.')); ok.appendChild(p);
       }
       form.hidden = true; ok.hidden = false; ok.focus();
     }
