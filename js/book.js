@@ -5,7 +5,7 @@
   'use strict';
 
   // Paste the booking calendar link here (https:// only) when one is ready.
-  // While it is empty, each day opens the homepage assessment form instead.
+  // While it is empty, each day opens the homepage contact form, where the visitor can ask for that day.
   const MEETINGS_URL = '';
 
   var KEY = 'wh-book-closed';
@@ -91,6 +91,19 @@
     if (m) return m;
     return 'index.html?message=' + encodeURIComponent(message) + '#contact';
   }
+  function homeContact() {
+    var contact = document.getElementById('contact');
+    return contact && contact.tagName === 'SECTION' ? contact : null;
+  }
+  function goToContact(e) {
+    var contact = homeContact();
+    if (!contact) return;
+    e.preventDefault();
+    contact.setAttribute('tabindex', '-1');
+    contact.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#contact');
+    contact.focus({ preventScroll: true });
+  }
 
   // ---- Build the card ----
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
@@ -108,7 +121,10 @@
   close.setAttribute('aria-label', 'Close booking card');
   head.appendChild(title); head.appendChild(close);
   card.appendChild(head);
-  card.appendChild(el('p', 'wh-book-text', 'Pick a day that works for you and we will follow up to set a time. Free, with no contract.'));
+  var fallback = !meetingsUrl();
+  card.appendChild(el('p', 'wh-book-text', fallback
+    ? 'Here are our next five open business days. Choose a day to go to our contact form and ask for a free assessment then. Free, with no contract.'
+    : 'Pick a day that works for you and we will follow up to set a time. Free, with no contract.'));
 
   var list = el('ul', 'wh-book-days');
   list.setAttribute('aria-label', 'Next five business days');
@@ -118,8 +134,11 @@
     a.href = hrefFor("Hi Merrick, I'd like to book a free assessment on " + shortLabel(d) + '.');
     a.appendChild(el('span', 'd-wd', WD[d.getDay()]));
     a.appendChild(el('span', 'd-md', MO[d.getMonth()] + ' ' + d.getDate()));
-    a.setAttribute('aria-label', 'Book a free assessment on ' + longLabel(d));
+    a.setAttribute('aria-label', fallback
+      ? 'Go to the contact form to ask for a free assessment on ' + longLabel(d)
+      : 'Book a free assessment on ' + longLabel(d));
     if (meetings) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    if (fallback) a.addEventListener('click', goToContact);
     li.appendChild(a); list.appendChild(li);
   });
   card.appendChild(list);
@@ -127,7 +146,9 @@
   var cta = el('a', 'wh-book-cta', 'Request a free assessment');
   cta.href = hrefFor("Hi Merrick, I'd like to book a free assessment.");
   if (meetings) { cta.target = '_blank'; cta.rel = 'noopener noreferrer'; }
+  if (fallback) cta.addEventListener('click', goToContact);
   card.appendChild(cta);
+  if (fallback) card.appendChild(el('p', 'wh-book-note', 'The contact form does not fill in the day for you. Please mention the day you would like in your message.'));
   card.appendChild(el('p', 'wh-book-note', 'No contract, no cost.'));
 
   // ---- State ----
