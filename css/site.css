@@ -833,3 +833,8 @@
 .doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#F3EEE8;padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
 .doc ul.sources li{overflow-wrap:anywhere}
 .doc .post-cta p a{color:var(--white);text-decoration:underline}
+.doc sup a{color:var(--clay);text-decoration:none}
+.svc-explore{margin-top:1.4rem}
+.svc-explore p{font-weight:700;color:var(--sage-ink);margin-bottom:.5rem}
+.svc-explore ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem}
+.svc-explore a{color:var(--clay);font-weight:700}

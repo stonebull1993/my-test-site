@@ -134,15 +134,44 @@
     document.head.appendChild(t);
   }
 
-  // Cookie choices. Analytics (Google Analytics 4 and campaign tags) runs only when whConsent.analytics is true.
+  // HubSpot tracking (optional analytics). Loads only after the visitor allows analytics
+  // and the browser is not sending Global Privacy Control.
+  var hsLoaded = false;
+  var HS_COOKIES = ['__hstc', 'hubspotutk', '__hssc', '__hssrc', '__hs_opt_out', '__hs_do_not_track'];
+  function clearHubSpotCookies() {
+    var host = location.hostname, parts = host.split('.'), domains = ['', host, '.' + host];
+    if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+    HS_COOKIES.forEach(function (n) {
+      domains.forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+    });
+  }
+  function syncHubSpot() {
+    var allowed = window.whConsent && window.whConsent.analytics === true && navigator.globalPrivacyControl !== true;
+    if (!allowed) {
+      var wasLoaded = hsLoaded || !!document.getElementById('hs-script-loader');
+      if (wasLoaded) clearHubSpotCookies();
+      if (wasLoaded) { hsLoaded = false; window.location.reload(); }
+      return;
+    }
+    if (hsLoaded || document.getElementById('hs-script-loader')) { hsLoaded = true; return; }
+    hsLoaded = true;
+    var t = document.createElement('script');
+    t.async = true; t.id = 'hs-script-loader'; t.src = 'https://js-na2.hs-scripts.com/248436443.js';
+    document.head.appendChild(t);
+  }
+
+  // Cookie choices. Analytics (Google Analytics 4, HubSpot tracking, and campaign tags) runs only when whConsent.analytics is true.
   var banner = document.getElementById('cookie');
   var gpc = navigator.globalPrivacyControl === true;
   window.whConsent = { analytics: false, choice: null };
   function apply(choice) {
     window.whConsent.choice = choice;
     window.whConsent.analytics = choice === 'all' && !gpc;
+    // Clear HubSpot cookies before GA4 may reload the page on withdrawal.
+    if (!window.whConsent.analytics && (hsLoaded || document.getElementById('hs-script-loader'))) clearHubSpotCookies();
     syncUtm();          // F-07: campaign tags follow the analytics choice
     syncGA4();          // GA4 loads only after analytics consent
+    syncHubSpot();      // HubSpot tracking loads only after analytics consent
     try { document.dispatchEvent(new CustomEvent('wh:consent', { detail: window.whConsent })); } catch (e) {}
   }
   function showBanner(focus) {
