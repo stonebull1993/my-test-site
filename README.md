@@ -6,7 +6,7 @@ Static site for wayhomemarketing.com, hosted on GitHub Pages.
 
 - **Forms:** open `js/site.js` and paste your form service URL (for example a Formspree form URL) into `ENDPOINT`. While it's empty, forms open the visitor's email app addressed to contact@wayhomemarketing.com.
 - **Legal name:** if you operate through an LLC, add its legal name to the footer and to the privacy policy and terms.
-- **Social links:** the Facebook, Instagram and LinkedIn icons in the footer still point to `#`.
+- **Social links:** footer and Contact Us icons point to WayHome LinkedIn, YouTube, and a temporary Instagram homepage link while account verification finishes. Merrick Calmer's personal LinkedIn is on the About page only.
 - **Legal review:** the privacy policy, terms of use, cookie policy and accessibility statement are plain-English drafts and haven't been reviewed by a lawyer.
 
 ## Pages
