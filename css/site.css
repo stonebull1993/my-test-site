@@ -57,6 +57,7 @@
   .hero .inner{padding:5rem 1.5rem}
   .hero .kicker{font-size:1.15rem;font-weight:700;color:#F1E4DF}
   .hero h1{max-width:14ch;margin-inline:auto;font-size:clamp(2.6rem,6vw,4.6rem);margin-top:.6rem;color:var(--white);text-shadow:0 2px 24px rgba(30,45,42,.35)}
+  .hero .hero-tagline{font-family:var(--serif);font-weight:700;font-size:clamp(1.12rem,2.1vw,1.38rem);line-height:1.35;margin:.85rem auto 0;margin-left:auto;margin-right:auto;max-width:28rem;color:#F1E4DF;background:rgba(47,70,66,.5);padding:.2rem .6rem;width:fit-content;border-radius:8px}
   .hero p{font-size:clamp(1.15rem,2vw,1.45rem);margin:1.1rem auto 0;max-width:38rem;color:#F2F5F4}
   .hero .actions{margin-top:2rem;display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
 
@@ -410,6 +411,7 @@
 
   /* footer */
   footer{padding:3.5rem 0 2rem;font-size:.98rem}
+  .footer-tagline{margin-top:.6rem;color:var(--muted);max-width:22rem}
   .f-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr) 1.2fr;gap:2rem}
   .f-grid h3{font-family:var(--sans);font-size:1rem;color:var(--sage-ink);margin-bottom:.6rem}
   .f-grid ul{list-style:none;display:grid;gap:.35rem;color:var(--muted)}
@@ -697,6 +699,7 @@
     h2{font-size:clamp(1.75rem,7.4vw,2.1rem)}
     p{font-size:1rem}
     .hero .inner p{font-size:1.02rem}
+    .hero .inner .hero-tagline{font-size:1.08rem}
 
     /* problem */
     .prob{padding:1.2rem 1.25rem}
