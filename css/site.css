@@ -832,7 +832,10 @@
 .doc ul.checklist li{position:relative;padding-left:1.9rem}
 .doc ul.checklist li::before{content:"";position:absolute;left:0;top:.3em;width:1.05rem;height:1.05rem;border:2px solid var(--sage);border-radius:4px;background:var(--white)}
 .doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#F4EEEC;padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
-.doc ul.sources li{overflow-wrap:anywhere}
+.doc ul.sources li,.doc ol.sources li{overflow-wrap:anywhere}
+.doc figure{margin-top:1.2rem}
+.doc figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.doc figcaption{margin-top:.65rem;font-size:.95rem;color:var(--muted);max-width:68ch}
 .doc .post-cta p a{color:var(--white);text-decoration:underline}
 .doc sup a{color:#4F46E5;text-decoration:none}
 .svc-explore{margin-top:1.4rem}
