@@ -90,11 +90,6 @@
     });
   });
 
-  // Assessment cards pre-select what to look at first in the contact form.
-  document.querySelectorAll('[data-focus]').forEach(function (a) {
-    a.addEventListener('click', function () { var s = document.getElementById('focus'); if (s) s.value = a.dataset.focus; });
-  });
-
   // Vacancy calculator: sliders and number boxes stay in sync; results update as you type.
   (function () {
     var ids = ['rent', 'beds', 'vac', 'days'], usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }),

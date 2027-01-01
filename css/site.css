@@ -266,8 +266,7 @@
   .assess-card{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--white),#FBF6F1);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
   .assess-card h3{font-size:1.4rem;color:var(--clay);margin-top:.35rem}
   .assess-card p{margin-top:.6rem;font-size:1.02rem}
-  .assess-go{margin-top:auto;padding-top:1rem;font-weight:700;color:var(--sage-ink);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
-  .assess-go:hover{color:var(--clay)}
+  .assess-card p a{text-decoration:underline;text-underline-offset:2px}
   .assess-card.full{grid-column:1/-1;background:var(--sage);border-color:var(--sage);color:#E8EEEC}
   .assess-card.full h3{color:var(--white)} .assess-card.full .g-label{color:#DCE7E4}
   .assess-card.full{flex-direction:row;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
@@ -388,6 +387,7 @@
   .news h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
   .news form{margin:0;display:flex;gap:.6rem;flex-wrap:wrap}
   .news input{border:1.5px solid var(--line);min-width:15rem}
+  .news form .fine-print{flex-basis:100%;margin-top:0}
   @media (max-width:860px){.news .inner{grid-template-columns:1fr}.news .stack{display:none}}
 
   /* closing band */
@@ -398,6 +398,17 @@
   .band p{margin:.8rem auto 1.8rem;color:#F6E9E5}
   .band .btn{background:var(--white);color:var(--clay)}
   .band .btn:hover{background:var(--cream)}
+  .band .btn.outline{background:transparent;border:2px solid var(--white);color:var(--white)}
+  .band .btn.outline:hover{background:rgba(255,255,255,.12)}
+  .choice-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .band .choice-actions{justify-content:center;margin-top:.4rem}
+  .contact .choice-help{margin-top:.9rem;color:#E8EEEC}
+  .contact .choice-actions{margin-top:1rem}
+  .contact .choice-actions .btn.outline{border-color:var(--white);color:var(--white)}
+  @media (max-width:420px){
+    .choice-actions{flex-direction:column;align-items:stretch}
+    .choice-actions .btn{justify-content:center;width:100%}
+  }
 
   /* Barely-there white rings and dots sit inside each beige section, never across an edge. */
   /* Contained glows: each gradient fades to nothing inside its own section, so nothing is cut off where panels meet. */
@@ -685,6 +696,7 @@
   .blog-sub h2{color:var(--white);font-size:1.7rem}
   .blog-sub form{margin:0;display:flex;gap:.6rem;flex-wrap:wrap}
   .blog-sub input{min-width:15rem}
+  .blog-sub form .fine-print{flex-basis:100%;margin-top:0}
   .blog-sub .btn{background:var(--white);color:var(--clay)}
   .blog-sub .form-ok{margin-top:0}
 
@@ -820,7 +832,8 @@
 .hs-card .hs-form-frame{display:block;width:100%;min-height:32rem}
 .hs-card iframe{display:block;width:100%;max-width:100%;border:0}
 .hs-card .hs-noscript{color:var(--text)}
-.contact .body > p.note{margin-top:1rem;font-size:.95rem;color:#E8EEEC}
+.hs-card .form-notice{margin:0 0 1rem;font-size:.95rem;color:var(--text);max-width:none}
+.hs-card .form-notice a{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:520px){.hs-card{padding:1rem .8rem;border-radius:14px}}
 
 /* ---- blog post extras: tables, checklists, code, sources ---- */
