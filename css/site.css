@@ -377,19 +377,6 @@
   .note{font-size:.92rem;color:#E1E9E7}
   @media (max-width:900px){.contact .box{grid-template-columns:1fr}.contact .art{height:15rem}.contact .art img{min-height:0}.row{grid-template-columns:1fr}}
 
-  /* newsletter */
-  .news{padding:0 0 4.5rem}
-  .news .inner{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;border-top:1px solid var(--line);padding-top:3rem}
-  .news .stack{position:relative;width:8.5rem;height:6.5rem}
-  .news .stack img{position:absolute;width:5.5rem;height:6.5rem;object-fit:cover;border-radius:10px;border:3px solid var(--white);box-shadow:0 12px 24px -14px rgba(150,130,100,.9)}
-  .news .stack img:nth-of-type(1){left:0;transform:rotate(-6deg)}
-  .news .stack img:nth-of-type(2){left:3rem;transform:rotate(5deg)}
-  .news h2{font-size:clamp(1.6rem,2.8vw,2.1rem)}
-  .news form{margin:0;display:flex;gap:.6rem;flex-wrap:wrap}
-  .news input{border:1.5px solid var(--line);min-width:15rem}
-  .news form .fine-print{flex-basis:100%;margin-top:0}
-  @media (max-width:860px){.news .inner{grid-template-columns:1fr}.news .stack{display:none}}
-
   /* closing band */
   .band{background:var(--clay);color:var(--white);text-align:center;padding:4.5rem 1.5rem;overflow:hidden;isolation:isolate}
   .band .glow.a{width:34rem;height:34rem;top:-18rem;left:-8rem;border:1.5px solid var(--clay-light);box-shadow:0 0 0 3.5rem rgba(182,112,97,.2);z-index:-1}
@@ -609,13 +596,7 @@
   .btn[disabled]{opacity:.8;cursor:progress}
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.btn .spin{animation-duration:2s}}
-  .news input{border:2px solid #8A9490}
-  .news .err,.blog-sub .err{color:var(--clay-deep);flex-basis:100%}
-  .news .form-ok{margin-top:0;border:1px solid var(--line)}
-  .news input[aria-invalid="true"]{border-color:var(--clay-deep);box-shadow:none}
   .fine-print{margin-top:.6rem;font-size:.9rem;color:var(--muted)}
-  .blog-sub .fine-print{color:#E8EEEC}.blog-sub .fine-print a{color:inherit}
-  .blog-sub .err{color:#FFE1D8}
 
   /* ---- copy buttons, legal links ---- */
   .copy{font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid #8A9490;background:var(--white);color:var(--sage-ink);border-radius:999px;padding:.12rem .7rem;cursor:pointer;margin-left:.3rem;vertical-align:middle}
@@ -692,21 +673,12 @@
   .post time{font-size:.9rem;color:var(--muted);margin-top:.6rem}
   @media (max-width:900px){.post-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){.post-grid{grid-template-columns:1fr}}
-  .blog-sub{margin-top:2.4rem;background:var(--sage);color:var(--white);border-radius:20px;padding:2rem;display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  .blog-sub h2{color:var(--white);font-size:1.7rem}
-  .blog-sub form{margin:0;display:flex;gap:.6rem;flex-wrap:wrap}
-  .blog-sub input{min-width:15rem}
-  .blog-sub form .fine-print{flex-basis:100%;margin-top:0}
-  .blog-sub .btn{background:var(--white);color:var(--clay)}
-  .blog-sub .form-ok{margin-top:0}
-
-
   /* ---- phone layout: shorter sections, two-up grids, swipe rows ---- */
   @media (max-width:900px){
     .calc-out{position:relative;top:auto}     /* keeps the result card's glows inside the card */
   }
   @media (max-width:600px){
-    main > section:not(.hero):not(.news):not(.band){padding-top:3.2rem;padding-bottom:3.2rem}
+    main > section:not(.hero):not(.band){padding-top:3.2rem;padding-bottom:3.2rem}
     .wrap{width:calc(100% - 2.2rem)}
     h2{font-size:clamp(1.75rem,7.4vw,2.1rem)}
     p{font-size:1rem}
@@ -805,7 +777,7 @@
 
   /* ---- print ---- */
   @media print{
-    header,.hero video,.vid-toggle,.to-top,.cookie,.progress,.news,.band,.menu-btn,.mnav,form,.svc-strip,.ctrl,.social,.copy,.legal-links button,.skip,.post-cta,.blog-sub,.search-box{display:none!important}
+    header,.hero video,.vid-toggle,.to-top,.cookie,.progress,.band,.menu-btn,.mnav,form,.svc-strip,.ctrl,.social,.copy,.legal-links button,.skip,.post-cta,.search-box{display:none!important}
     body{background:#fff!important;color:#000;font-size:11pt}
     section{background:#fff!important;padding:1rem 0!important;break-inside:avoid-page}
     .doc a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#444}
@@ -816,7 +788,7 @@
 
   /* Compliance F-05: visible keyboard focus on form fields (WCAG 2.4.7, 1.4.11) */
   input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--clay-deep);outline-offset:2px}
-  .contact :focus-visible,.blog-sub :focus-visible,.calc-out :focus-visible,.post-cta :focus-visible,.svc-strip :focus-visible,.solve-item.cta:focus-visible,.assess-card.full :focus-visible,.back :focus-visible,a.g-tile:focus-visible,.g-tile.feature :focus-visible{outline-color:#FFFFFF}
+  .contact :focus-visible,.calc-out :focus-visible,.post-cta :focus-visible,.svc-strip :focus-visible,.solve-item.cta:focus-visible,.assess-card.full :focus-visible,.back :focus-visible,a.g-tile:focus-visible,.g-tile.feature :focus-visible{outline-color:#FFFFFF}
   /* Compliance F-04: pause/play control for the phone video */
   .phone-toggle{position:static;grid-column:1/-1;justify-self:start;margin-top:.9rem;width:2.75rem;height:2.75rem;border-color:var(--sage);background:var(--sage-deep);color:#fff}
   .phone-toggle:hover{background:var(--sage-ink)}
