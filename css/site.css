@@ -647,7 +647,7 @@
   .doc .script{border-left:4px solid var(--sage-light)}
   .doc .disclaimer{margin-top:2.4rem;font-size:.95rem;color:var(--muted)}
   .doc .toc{margin-top:1.2rem;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1rem 1.3rem}
-  .doc .toc ul{list-style:none;padding:0;columns:2;gap:2rem}
+  .doc .toc ul{display:block;list-style:none;padding:0;columns:2;gap:2rem}
   .doc .toc li{margin-top:.3rem;break-inside:avoid}
   @media (max-width:600px){.doc .toc ul{columns:1}}
   .post-cta{margin-top:2.6rem;background:var(--sage);color:var(--white);border-radius:20px;padding:1.8rem}
